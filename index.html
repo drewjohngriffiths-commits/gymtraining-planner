@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12-Week Training Planner | BlackBeltWhiteHat.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0a0a0a;--surface:#141414;--sunk:#1a1a1a;--ink:#f4f4f4;--ink-soft:#d0d0d0;--muted:#888;--line:#2a2a2a;--line-s:#3a3a3a;--red:#dc2626;--red-ink:#fca5a5;--red-soft:#2a1414;--green:#10b981;--gold:#f59e0b;--radius:6px;--radius-lg:12px}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.shell{max-width:1240px;margin:0 auto;padding:24px 18px 64px}
+@media(max-width:700px){.shell{padding:14px 10px 48px}}
+.mast{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.brand-mark{font-family:'Oswald',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.2em;color:var(--red);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+.brand-mark::before{content:"";width:10px;height:10px;background:var(--red);border-radius:50%;display:inline-block}
+h1.title{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1;text-transform:uppercase;letter-spacing:-.005em;color:#fff}
+h1.title .accent{color:var(--red)}
+.lede{color:var(--muted);max-width:66ch;margin-top:10px;font-size:14px}
+.mast-meta{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.5}
+.mast-meta strong{color:var(--ink-soft);font-weight:600}
+@media(max-width:760px){.mast{grid-template-columns:1fr}.mast-meta{text-align:left}}
+.layout{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;gap:28px}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;position:sticky;top:20px}
+@media(max-width:1000px){.panel{position:static}}
+.panel-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:17px;margin-bottom:18px;letter-spacing:-.005em}
+.field{margin-bottom:16px}
+.field-label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:7px;letter-spacing:.03em;text-transform:uppercase}
+.field-hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line-s);background:var(--sunk);color:var(--ink);font:inherit;font-size:13.5px;border-radius:var(--radius)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line-s);background:var(--sunk);color:var(--ink-soft);border-radius:999px;cursor:pointer;font-size:12px;font-weight:500;transition:all .15s;user-select:none;position:relative}
+.chip:hover{border-color:var(--ink-soft)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip.active{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.goal-chip{padding:9px 11px;text-align:left;border:1px solid var(--line-s);background:var(--sunk);color:var(--ink-soft);border-radius:var(--radius);cursor:pointer;font-size:12.5px;font-weight:500;transition:all .15s;position:relative}
+.goal-chip:hover{border-color:var(--ink-soft)}
+.goal-chip.active{background:#3a1515;color:#fff;border-color:var(--red);font-weight:700}
+.goal-chip.primary{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.goal-chip.primary::after{content:'1';position:absolute;top:3px;right:5px;font-size:9px;font-weight:900;background:#fff;color:var(--red);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+.goal-chip.active:not(.primary)::after{content:attr(data-order);position:absolute;top:3px;right:5px;font-size:9px;font-weight:900;background:#fff;color:var(--red);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+button.primary{width:100%;padding:12px 18px;background:var(--red);color:#fff;border:none;border-radius:var(--radius);font:inherit;font-weight:700;font-size:14px;cursor:pointer;letter-spacing:.02em;text-transform:uppercase;transition:all .15s}
+button.primary:hover{background:#b91c1c}
+.empty{border:1px dashed var(--line-s);border-radius:var(--radius-lg);padding:60px 28px;text-align:center;color:var(--muted)}
+.empty h2{font-family:'Oswald',sans-serif;font-size:20px;color:var(--ink-soft);margin-bottom:8px}
+
+/* Output */
+.action-bar{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-bottom:14px;flex-wrap:wrap;padding:12px 14px;background:var(--red-soft);border:1.5px solid var(--red);border-radius:var(--radius-lg)}
+.action-bar::before{content:"Save your plan";font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red-ink);margin-right:auto}
+.act-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:var(--surface);color:var(--ink);border:1.5px solid var(--red);border-radius:var(--radius);cursor:pointer;font:inherit;font-size:13px;font-weight:600;transition:all .15s}
+.act-btn:hover{background:var(--red-soft);color:#fff}
+.act-btn.featured{background:var(--red);color:#fff;font-weight:700;padding:12px 22px;font-size:13.5px;box-shadow:0 2px 12px -2px rgba(220,38,38,.5)}
+.act-btn.featured:hover{background:#b91c1c;color:#fff}
+.act-btn svg{flex-shrink:0}
+.act-btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:620px){.action-bar::before{width:100%;margin-bottom:4px}.act-btn{flex:1;justify-content:center}}
+
+/* Bottom action bar in blue, so people who scroll to end see a download CTA */
+.action-bar-bottom{display:flex;gap:10px;justify-content:center;align-items:center;margin:30px 0 10px;flex-wrap:wrap;padding:22px 20px;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);border:1.5px solid #60a5fa;border-radius:var(--radius-lg);box-shadow:0 6px 20px -6px rgba(37,99,235,.5);text-align:center}
+.action-bar-bottom .cta-label{font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;color:#fff;letter-spacing:.04em;width:100%;margin-bottom:4px}
+.action-bar-bottom .cta-sub{color:#dbeafe;font-size:13px;width:100%;margin-bottom:8px}
+.action-bar-bottom .act-btn-blue{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;background:#fff;color:#1e3a8a;border:2px solid #fff;border-radius:var(--radius);cursor:pointer;font:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;transition:all .15s;text-transform:uppercase}
+.action-bar-bottom .act-btn-blue:hover{background:#dbeafe;color:#1e3a8a;transform:translateY(-1px)}
+.action-bar-bottom .act-btn-blue:active{transform:translateY(1px)}
+.action-bar-bottom .act-btn-blue.secondary{background:transparent;color:#fff;border:2px solid #fff}
+.action-bar-bottom .act-btn-blue.secondary:hover{background:rgba(255,255,255,.15);color:#fff}
+.action-bar-bottom .act-btn-blue:disabled{opacity:.6;cursor:wait}
+.action-bar-bottom svg{flex-shrink:0}
+@media(max-width:620px){.action-bar-bottom .act-btn-blue{flex:1 1 100%;justify-content:center}}
+
+.hero-rec{background:#0a0a0a;border:1px solid var(--red);border-left:5px solid var(--red);border-radius:var(--radius-lg);padding:26px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero-rec::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 10%,rgba(220,38,38,.18) 0%,transparent 55%);pointer-events:none}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px;position:relative;z-index:1}
+.hero-rec h2.hero-h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:-.005em;line-height:1.1;color:#fff;margin-bottom:12px;position:relative;z-index:1}
+.hero-rec h2.hero-h1 .ac{color:var(--red)}
+.hero-para{font-size:15.5px;color:var(--ink-soft);line-height:1.65;position:relative;z-index:1}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1}
+.htag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-s);color:var(--ink-soft);font-weight:600}
+.htag.hot{background:var(--red);border-color:var(--red);color:#fff}
+
+.stack-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--red);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.stack-title::before{content:"";width:22px;height:2px;background:var(--red)}
+
+/* Outcome / progress cards */
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:6px}
+.outcome{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius);padding:14px 16px}
+.oc-metric{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.oc-target{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:4px}
+.oc-note{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+/* Training plan - sessions */
+.session{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:12px}
+.session-head{background:var(--sunk);padding:14px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.session-num{font-family:'Oswald',sans-serif;font-weight:700;font-size:24px;color:var(--red);line-height:1}
+.session-theme{font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.01em;margin:0;color:#fff}
+.session-focus{font-size:12.5px;color:var(--muted);margin-top:2px}
+.session-dur{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-ink);background:var(--red-soft);border:1px solid var(--red);padding:4px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.session-body{padding:14px 20px 18px}
+.ex-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:8px 0;align-items:baseline;border-top:1px dashed var(--line)}
+.ex-row:first-child{border-top:none}
+.ex-name{font-weight:600;color:#fff;font-size:14px}
+.ex-note{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ex-sets, .ex-reps{font-family:'JetBrains Mono',monospace;color:var(--red);font-size:12.5px;font-weight:600;white-space:nowrap}
+
+/* Diet */
+.diet-days{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+@media(max-width:700px){.diet-days{grid-template-columns:1fr}}
+.diet-day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px}
+.diet-title{font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;color:#fff;margin-bottom:4px;letter-spacing:.01em}
+.diet-sub{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.meal{padding:10px 0;border-top:1px dashed var(--line)}
+.meal:first-of-type{border-top:none}
+.meal-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:3px}
+.meal-text{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.meal-macros{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:3px}
+.diet-targets{background:var(--sunk);padding:12px 14px;border-radius:var(--radius);margin-bottom:12px;font-size:13px;color:var(--ink-soft);border-left:3px solid var(--red)}
+.diet-targets strong{color:#fff;font-family:'Oswald',sans-serif;font-size:16px;font-weight:700}
+
+/* Supplements */
+.supp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.supp{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--radius);padding:12px 14px}
+.supp-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:5px}
+.supp-dose{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red-ink);margin-bottom:5px;font-weight:600}
+.supp-note{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+/* Guidelines */
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;margin-top:6px}
+.guide-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.guide-cols{grid-template-columns:1fr}}
+.guide-block h4{font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.guide-block h4.do::before{content:"DO  ";color:#6ee7b7;font-weight:800}
+.guide-block h4.dont::before{content:"DON'T  ";color:#fca5a5;font-weight:800}
+.guide-block ul{list-style:none;padding:0;margin:0}
+.guide-block li{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-soft);line-height:1.5;display:flex;gap:9px}
+.guide-block li:last-child{border-bottom:none}
+.guide-block li::before{content:"";width:5px;height:5px;background:var(--red);border-radius:50%;margin-top:9px;flex-shrink:0}
+
+.disc{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:1.55}
+footer.foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer.foot a{color:var(--red);text-decoration:none}
+
+/* A3 tracker modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:none;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:#fff;color:#0a0a0a;border-radius:var(--radius-lg);max-width:1700px;width:100%;max-height:92vh;overflow:auto;padding:30px;position:relative}
+.modal-close{position:absolute;top:14px;right:14px;background:#0a0a0a;color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;z-index:1}
+.modal h2{font-family:'Oswald',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;color:#0a0a0a;margin:0 0 4px}
+.modal .modal-sub{color:#555;font-size:13px;margin-bottom:14px}
+.modal .modal-actions{margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.modal .modal-actions button{padding:8px 14px;background:#dc2626;color:#fff;border:none;border-radius:4px;cursor:pointer;font:inherit;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.modal .modal-actions button.ghost{background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a}
+#trackerSheet{overflow-x:auto}
+table.tracker{width:100%;border-collapse:collapse;font-size:11px;color:#0a0a0a;min-width:1700px}
+table.tracker th, table.tracker td{border:1px solid #c0c0c0;padding:5px 6px;text-align:center;vertical-align:middle;min-height:28px;background:#fff}
+table.tracker thead th{background:#0a0a0a;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:10.5px}
+table.tracker .cat-row td{background:#dc2626;color:#fff;font-weight:700;text-align:left;text-transform:uppercase;font-size:11px;font-family:'Oswald',sans-serif;letter-spacing:.04em}
+table.tracker .metric{text-align:left;font-weight:600;background:#f4f4f4;color:#0a0a0a;font-size:11.5px}
+table.tracker .baseline{background:#fef3c7;font-weight:600}
+table.tracker .goal{background:#dcfce7;font-weight:700;color:#065f46}
+table.tracker .w-col{min-width:48px}
+table.tracker .w-sub{background:#333 !important;color:#fff;font-size:9.5px;font-weight:600;padding:3px 2px;min-width:24px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+table.tracker .wk-kg, table.tracker .wk-reps, table.tracker .wk-single{min-width:24px;padding:4px 3px}
+table.tracker .wk-reps{border-left:1px dashed #d8d8d8}
+.tracker-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+.tracker-head .th-title{font-family:'Oswald',sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;color:#0a0a0a;line-height:1}
+.tracker-head .th-title .ac{color:#dc2626}
+.tracker-head .th-meta{font-size:11px;color:#555;text-align:right;line-height:1.5}
+
+/* PDF export (off-screen clone) styles.
+   KEY FIX: reset CSS variables so child elements that use var(--ink), var(--muted)
+   etc. inherit light-theme colours instead of the dark-theme white that was
+   causing white-on-white in the captured PDF. */
+/* A3 Tracker promo - dramatic pulsing blue CTA for the printable tracker */
+.tracker-promo{margin:16px 0 20px;display:flex;flex-direction:column;align-items:center}
+.tracker-promo-pulse{width:100%;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%);border:2px solid #60a5fa;border-radius:14px;padding:20px 24px 22px;text-align:center;box-shadow:0 0 0 0 rgba(37,99,235,.6);animation:trackerPulse 2.2s cubic-bezier(.4,0,.6,1) infinite;position:relative;overflow:hidden}
+.tracker-promo-pulse::before{content:'';position:absolute;top:-50%;left:-20%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:trackerShimmer 3.5s infinite}
+@keyframes trackerPulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,.55),0 6px 20px -4px rgba(37,99,235,.5)}60%{box-shadow:0 0 0 14px rgba(37,99,235,0),0 6px 20px -4px rgba(37,99,235,.35)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0),0 6px 20px -4px rgba(37,99,235,.35)}}
+@keyframes trackerShimmer{0%{left:-30%}100%{left:130%}}
+.tracker-promo-eyebrow{display:inline-block;background:#fbbf24;color:#1a1a00;padding:3px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1}
+.tracker-promo-head{font-family:'Oswald',sans-serif;font-size:21px;font-weight:700;text-transform:uppercase;color:#fff;letter-spacing:.04em;margin-bottom:8px;position:relative;z-index:1;line-height:1.15}
+.tracker-promo-sub{color:#dbeafe;font-size:13.5px;margin:0 auto 16px;line-height:1.55;max-width:560px;position:relative;z-index:1}
+.tracker-promo-sub strong{color:#fff;font-weight:700}
+.tracker-promo-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;background:#fff;color:#1e3a8a;border:2px solid #fff;border-radius:8px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 14px -2px rgba(0,0,0,.35);position:relative;z-index:1}
+.tracker-promo-btn:hover{background:#fef3c7;color:#1e3a8a;transform:translateY(-2px);box-shadow:0 6px 18px -2px rgba(0,0,0,.45)}
+.tracker-promo-btn:active{transform:translateY(1px)}
+.tracker-promo-caption{color:#bfdbfe;font-size:11.5px;margin-top:10px;font-style:italic;position:relative;z-index:1}
+.pdf-export .tracker-promo{display:none !important}
+@media(max-width:620px){.tracker-promo-head{font-size:18px}.tracker-promo-btn{padding:13px 22px;font-size:13.5px}}
+
+/* Busy-day FALLBACK plan - shown when 'busy' is picked as a secondary goal */
+.busy-fallback-wrap{margin:22px 0 4px;padding:18px 20px 22px;background:linear-gradient(180deg,rgba(245,158,11,.08) 0%,rgba(245,158,11,.02) 100%);border:1.5px dashed #f59e0b;border-radius:var(--radius-lg);position:relative}
+.busy-fallback-wrap::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,#f59e0b 0%,#fbbf24 50%,#f59e0b 100%);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.busy-fallback-banner{margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed rgba(245,158,11,.4)}
+.busy-fallback-eyebrow{display:inline-block;background:#f59e0b;color:#1a1200;padding:3px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.busy-fallback-title{font-family:'Oswald',sans-serif;color:var(--ink);font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px;line-height:1.2}
+.busy-fallback-sub{color:var(--ink-soft);font-size:13px;line-height:1.55;margin:0}
+.busy-fallback-sub strong{color:#f59e0b}
+.busy-fallback-session{border-left:3px solid #f59e0b !important}
+.busy-fallback-session .session-num{color:#f59e0b !important}
+.busy-fallback-session .session-dur{background:rgba(245,158,11,.1) !important;color:#f59e0b !important;border-color:#f59e0b !important}
+.busy-fallback-session .ex-sets, .busy-fallback-session .ex-reps{color:#f59e0b !important}
+/* PDF export overrides for the fallback block */
+.pdf-export .busy-fallback-wrap{background:#fff8ec !important;border:1.5px dashed #b45309 !important}
+.pdf-export .busy-fallback-wrap::before{background:#b45309 !important}
+.pdf-export .busy-fallback-eyebrow{background:#b45309 !important;color:#fff !important}
+.pdf-export .busy-fallback-title{color:#0a0a0a !important}
+.pdf-export .busy-fallback-sub{color:#1a1a1a !important}
+.pdf-export .busy-fallback-sub strong{color:#b45309 !important}
+.pdf-export .busy-fallback-session{border-left:3px solid #b45309 !important}
+.pdf-export .busy-fallback-session .session-num{color:#b45309 !important}
+.pdf-export .busy-fallback-session .session-dur{background:#fff3e0 !important;color:#7a3a00 !important;border-color:#b45309 !important}
+.pdf-export .busy-fallback-session .ex-sets, .pdf-export .busy-fallback-session .ex-reps{color:#b45309 !important}
+
+/* Blend block for multi-goal layering */
+.blend-block{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);border-left:3px solid var(--red)}
+.blend-intro{color:var(--ink);font-size:13px;margin-bottom:10px;line-height:1.5}
+.blend-row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.blend-row:first-of-type{margin-top:4px;padding-top:0;border-top:none}
+.blend-head{color:var(--red);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.blend-list{margin:0;padding-left:18px;color:var(--ink-soft);font-size:12.5px;line-height:1.55}
+.blend-list li{margin-bottom:3px}
+.pdf-export .blend-block{background:#fff !important;border:1px solid #ccc !important;border-left:3px solid #dc2626 !important}
+.pdf-export .blend-intro{color:#0a0a0a !important}
+.pdf-export .blend-head{color:#dc2626 !important}
+.pdf-export .blend-list{color:#0a0a0a !important}
+.pdf-export .blend-list li{color:#0a0a0a !important}
+
+.pdf-export {
+  color-scheme: light !important;
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --sunk: #f5f5f5 !important;
+  --ink: #0a0a0a !important;
+  --ink-soft: #1a1a1a !important;
+  --muted: #555555 !important;
+  --line: #cccccc !important;
+  --line-s: #999999 !important;
+  --red: #dc2626 !important;
+  --red-ink: #991b1b !important;
+  --red-soft: #fdecec !important;
+  --green: #10b981 !important;
+  --gold: #b45309 !important;
+  color:#0a0a0a !important; background:#fff !important; font-size:11pt;
+}
+/* Broad safety net - any text inside pdf-export defaults to dark on white unless explicitly overridden by a more specific .pdf-export rule below */
+.pdf-export, .pdf-export * { color-scheme: light !important; }
+.pdf-export p, .pdf-export span, .pdf-export div, .pdf-export li, .pdf-export h1, .pdf-export h2, .pdf-export h3, .pdf-export h4, .pdf-export h5, .pdf-export h6, .pdf-export td, .pdf-export th, .pdf-export strong, .pdf-export em, .pdf-export b, .pdf-export i, .pdf-export label, .pdf-export small { color:#0a0a0a; }
+.pdf-export .action-bar, .pdf-export .action-bar-bottom { display:none !important; }
+.pdf-export .hero-rec { background:#0a0a0a !important; color:#fff !important; padding:16pt 18pt !important; border-radius:4pt !important; margin-bottom:10pt !important; border:none !important; }
+.pdf-export .hero-rec::before { display:none !important; }
+.pdf-export .hero-rec h2.hero-h1 { color:#fff !important; font-size:20pt !important; margin-bottom:8pt !important; }
+.pdf-export .hero-rec h2.hero-h1 .ac { color:#dc2626 !important; }
+.pdf-export .hero-para { color:#ddd !important; font-size:11pt !important; }
+.pdf-export .hero-eyebrow { color:#dc2626 !important; }
+.pdf-export .hero-tags .htag { background:#141414 !important; color:#ddd !important; border:none !important; }
+.pdf-export .hero-tags .htag.hot { background:#dc2626 !important; color:#fff !important; }
+.pdf-export .stack-title { color:#dc2626 !important; margin:16pt 0 8pt !important; font-size:12pt !important; }
+.pdf-export .stack-title::before { background:#dc2626 !important; }
+.pdf-export .outcome, .pdf-export .session, .pdf-export .diet-day, .pdf-export .supp, .pdf-export .guide { background:#fff !important; border:1px solid #ccc !important; color:#0a0a0a !important; page-break-inside: avoid; }
+.pdf-export .session-head { background:#f4f4f4 !important; border-bottom:1px solid #ccc !important; }
+.pdf-export .session-theme, .pdf-export .diet-title, .pdf-export .supp-name, .pdf-export .ex-name, .pdf-export .oc-target { color:#0a0a0a !important; }
+.pdf-export .session-focus, .pdf-export .diet-sub, .pdf-export .oc-metric, .pdf-export .ex-note, .pdf-export .meal-label, .pdf-export .meal-macros { color:#666 !important; }
+.pdf-export .meal-text, .pdf-export .supp-note, .pdf-export .oc-note { color:#333 !important; }
+.pdf-export .ex-sets, .pdf-export .ex-reps, .pdf-export .supp-dose { color:#dc2626 !important; }
+.pdf-export .diet-targets { background:#f4f4f4 !important; color:#333 !important; border-left:3px solid #dc2626 !important; }
+.pdf-export .diet-targets strong { color:#0a0a0a !important; }
+.pdf-export .session-num { color:#dc2626 !important; }
+.pdf-export .session-dur { background:#fdecec !important; color:#991b1b !important; border:1px solid #dc2626 !important; }
+.pdf-export .guide-block h4 { color:#dc2626 !important; border-bottom:1px solid #ccc !important; }
+.pdf-export .guide-block li { color:#0a0a0a !important; border-bottom:1px solid #eee !important; }
+.pdf-export .ex-row { border-top:1px dashed #ddd !important; }
+.pdf-export .meal { border-top:1px dashed #ddd !important; }
+.pdf-export .outcome { border-top:3px solid #dc2626 !important; }
+.pdf-export .disc { color:#666 !important; border-top:1px solid #ccc !important; }
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.result-in{animation:fadeIn .3s ease both}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="mast">
+  <div>
+    <div class="brand-mark">BlackBeltWhiteHat.com &middot; Training Planner</div>
+    <h1 class="title">Your <span class="accent">12-Week</span> Training Plan</h1>
+    <p class="lede">Pick your goal and your constraints. Get back an evidence-based training split, a 2-day sample diet, a supplement stack and an A3 progress-tracker chart you can print and pin to the gym wall.</p>
+  </div>
+  <div class="mast-meta">
+    <strong>Free &middot; No sign-up</strong><br>
+    12-week block structure.<br>
+    Educational, not medical advice.
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="panel">
+    <h2 class="panel-title">Your brief</h2>
+
+    <div class="field">
+      <span class="field-label">Goals <span style="color:var(--muted);font-weight:500;font-size:11px">(pick 1 - 3; first click = primary)</span></span>
+      <div class="goal-grid" id="goalGrid">
+        <button type="button" class="goal-chip active" data-value="muscle">Build muscle</button>
+        <button type="button" class="goal-chip" data-value="fatloss">Lose fat</button>
+        <button type="button" class="goal-chip" data-value="strength">Get stronger</button>
+        <button type="button" class="goal-chip" data-value="athletic">Athletic perf.</button>
+        <button type="button" class="goal-chip" data-value="general">General fitness</button>
+        <button type="button" class="goal-chip" data-value="endurance">Endurance (5-10k)</button>
+        <button type="button" class="goal-chip" data-value="mobility">Mobility / prehab</button>
+        <button type="button" class="goal-chip" data-value="recomp">Recomp</button>
+        <button type="button" class="goal-chip" data-value="kids">Kids fitness (8-14)</button>
+        <button type="button" class="goal-chip" data-value="busy">Busy (10 min/day)</button>
+      </div>
+      <div id="goalHint" style="font-size:11px;color:var(--muted);margin-top:4px">Primary: Build muscle</div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Experience</span>
+      <div class="chip-group" id="expChips">
+        <label class="chip active" data-value="beg"><input type="radio" name="exp" value="beg" checked>Beginner</label>
+        <label class="chip" data-value="int"><input type="radio" name="exp" value="int">Intermediate</label>
+        <label class="chip" data-value="adv"><input type="radio" name="exp" value="adv">Advanced</label>
+      </div>
+      <div class="field-hint">Beginner = &lt;6 months consistent. Intermediate = 6 months to 2 years. Advanced = 2+ years.</div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Days per week</span>
+      <div class="chip-group" id="daysChips">
+        <label class="chip" data-value="2"><input type="radio" name="days" value="2">2</label>
+        <label class="chip" data-value="3"><input type="radio" name="days" value="3">3</label>
+        <label class="chip active" data-value="4"><input type="radio" name="days" value="4" checked>4</label>
+        <label class="chip" data-value="5"><input type="radio" name="days" value="5">5</label>
+        <label class="chip" data-value="6"><input type="radio" name="days" value="6">6</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Equipment</span>
+      <div class="chip-group" id="equipChips">
+        <label class="chip active" data-value="gym"><input type="radio" name="eq" value="gym" checked>Full gym</label>
+        <label class="chip" data-value="home"><input type="radio" name="eq" value="home">Home gym</label>
+        <label class="chip" data-value="bw"><input type="radio" name="eq" value="bw">Bodyweight</label>
+      </div>
+      <div class="field-hint">Home = dumbbells, bench, bands. Bodyweight = minimal kit.</div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Diet</span>
+      <div class="chip-group" id="dietChips">
+        <label class="chip active" data-value="omni"><input type="radio" name="diet" value="omni" checked>Omnivore</label>
+        <label class="chip" data-value="pesc"><input type="radio" name="diet" value="pesc">Pescatarian</label>
+        <label class="chip" data-value="veg"><input type="radio" name="diet" value="veg">Vegetarian</label>
+        <label class="chip" data-value="vegan"><input type="radio" name="diet" value="vegan">Vegan</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Age / Sex</span>
+      <div class="row2">
+        <input type="number" id="age" min="16" max="80" value="30">
+        <select id="sex"><option value="m">Male</option><option value="f">Female</option></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Weight / Height</span>
+      <div class="row2">
+        <input type="number" id="weight" min="40" max="200" value="80" placeholder="kg">
+        <input type="number" id="height" min="140" max="220" value="178" placeholder="cm">
+      </div>
+      <div class="field-hint">Used to estimate calories and set baseline targets.</div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Dealbreakers</span>
+      <div class="chip-group" id="skipChips">
+        <label class="chip" data-value="knee"><input type="checkbox" value="knee">Knee issue</label>
+        <label class="chip" data-value="back"><input type="checkbox" value="back">Back issue</label>
+        <label class="chip" data-value="shoulder"><input type="checkbox" value="shoulder">Shoulder issue</label>
+        <label class="chip" data-value="supps"><input type="checkbox" value="supps">No supplements</label>
+      </div>
+    </div>
+
+    <button class="primary" id="goBtn">Build my 12-week plan</button>
+  </aside>
+
+  <main id="output">
+    <div class="empty" id="emptyState">
+      <h2>Your training plan will appear here</h2>
+      <p>Fill in the brief on the left and hit <strong>Build my plan</strong>.</p>
+    </div>
+  </main>
+
+</div>
+
+<footer class="foot">
+  <div>This is a planning aid, not personalised coaching. Get medical clearance before starting any new training programme, especially with existing injuries or health conditions.</div>
+  <div>&copy; <a href="https://blackbeltwhitehat.com">BlackBeltWhiteHat.com</a></div>
+</footer>
+</div>
+
+<!-- A3 Tracker modal -->
+<div class="modal-bg" id="trackerModal">
+  <div class="modal" id="trackerModalInner">
+    <button class="modal-close" id="closeTracker">×</button>
+    <div class="modal-actions no-print">
+      <button id="printTracker">⬇ PDF (A3 print)</button>
+      <button id="xlsxTracker">⬇ Excel (.xlsx)</button>
+      <button class="ghost" id="closeTracker2">Close</button>
+    </div>
+    <div id="trackerSheet"></div>
+  </div>
+</div>
+
+<script>
+/* ===========================================================
+   SAVE FILE HELPER
+   Routes through Claude artifact downloads capability when
+   available (artifact iframe sandbox blocks direct downloads),
+   falls back to a Blob URL + click for Netlify / standalone hosting.
+   =========================================================== */
+/* Walk a cloned subtree and bake every computed color onto the elements as
+   inline styles. This neutralises html2canvas quirks around CSS custom
+   properties and inherited `:root { color-scheme: dark }` leakage: by the
+   time html2canvas captures the clone, no element relies on var() or theme
+   defaults any more. Any near-white text on near-white background is
+   forced to black-on-white as a final safety net. */
+function sanitizeColorsForCapture(root) {
+  if (!root) return;
+  const all = [root, ...root.querySelectorAll('*')];
+  const parseRgb = (s) => {
+    if (!s) return null;
+    const m = s.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1].split(',').map(x => parseFloat(x.trim()));
+    return {r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1};
+  };
+  const lum = (c) => 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+  all.forEach(el => {
+    try {
+      const cs = window.getComputedStyle(el);
+      // 1) bake foreground color
+      const colorRgb = parseRgb(cs.color);
+      if (colorRgb) {
+        // If near-white and element has visible text, force dark - safety net
+        if (lum(colorRgb) > 220 && colorRgb.a > 0.2) {
+          el.style.color = '#0a0a0a';
+        } else {
+          el.style.color = cs.color;
+        }
+      }
+      // 2) bake background if it's visible and not transparent
+      const bgRgb = parseRgb(cs.backgroundColor);
+      if (bgRgb && bgRgb.a > 0.01) {
+        el.style.backgroundColor = cs.backgroundColor;
+      }
+      // 3) bake border colors on any visible borders
+      ['Top','Right','Bottom','Left'].forEach(side => {
+        const style = cs[`border${side}Style`];
+        const width = parseFloat(cs[`border${side}Width`]);
+        if (style && style !== 'none' && width > 0) {
+          el.style[`border${side}Color`] = cs[`border${side}Color`];
+        }
+      });
+    } catch(e) {}
+  });
+}
+
+async function saveFile(filename, data) {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      const downloads = await window.claude.use('downloads');
+      if (downloads && typeof downloads.save === 'function') {
+        try {
+          const blob = data instanceof Blob ? data : new Blob([data]);
+          await downloads.save({filename, data: blob});
+          return true;
+        } catch(err) {
+          if (err && (err.code === 'declined' || err.code === 'rate_limited')) return false;
+          console.warn('claude downloads.save fell through:', err && err.code, err && err.message);
+        }
+      }
+    }
+  } catch(e) { /* claude.use not available, fall through */ }
+  try {
+    const blob = data instanceof Blob ? data : new Blob([data]);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    return true;
+  } catch(e) {
+    console.error('saveFile fallback failed', e);
+    try {
+      const blob = data instanceof Blob ? data : new Blob([data]);
+      window.open(URL.createObjectURL(blob), '_blank');
+      return true;
+    } catch(_) { alert('Could not save file. Try a different browser.'); return false; }
+  }
+}
+
+/* ===========================================================
+   SECONDARY-GOAL LAYERING
+   What we bolt on to the primary programme for each extra goal picked.
+   =========================================================== */
+const SECONDARY_NOTES = {
+  muscle: {
+    heading: 'Also: build muscle',
+    bullets: [
+      'Push protein to ~2.0 g/kg bodyweight daily',
+      'On every main lift, run 2-3 extra accessory sets (8-12 reps, RPE 8)',
+      'Sleep 7-9 hrs: muscle growth happens overnight, not in the gym'
+    ]
+  },
+  fatloss: {
+    heading: 'Also: lose fat',
+    bullets: [
+      'Add 2 x 25-40 min zone-2 cardio on non-lifting days (walk fast uphill, bike, row)',
+      'Hit 8-10k steps daily - the easy, non-negotiable lever',
+      'End 2 lifting sessions with a 6-10 min metabolic finisher (kettlebell circuit, sled push, bike sprints)'
+    ]
+  },
+  strength: {
+    heading: 'Also: get stronger',
+    bullets: [
+      'Treat the first big compound each session as a strength lift: 4-5 x 3-5 reps at RPE 7-8',
+      'Rest 3-4 min between those heavy sets, no circuiting',
+      'Add 2kg to the bar whenever you hit all reps across all sets'
+    ]
+  },
+  athletic: {
+    heading: 'Also: athletic performance',
+    bullets: [
+      'Open 2 sessions a week with jumps or throws: broad jump 3 x 3, med-ball slams 3 x 5',
+      'Include single-leg work (reverse lunge, step-up, split squat) every lower-body day',
+      'Add 1 sprint day per week: 6-10 x 20-40m with full recovery'
+    ]
+  },
+  general: {
+    heading: 'Also: general fitness',
+    bullets: [
+      'Hit 8-10k steps daily, every day',
+      'Add 1 mobility or yoga session each week',
+      'Keep the plan boring: show up 4+ days a week and you win'
+    ]
+  },
+  endurance: {
+    heading: 'Also: endurance (5-10k)',
+    bullets: [
+      'Add 2 easy runs/bikes per week (30-40 min, nose-breathing pace)',
+      'Build 1 long effort to 60 min by week 12',
+      'Add 1 interval day fortnightly from week 4: 5 x 3 min hard / 2 min easy'
+    ]
+  },
+  mobility: {
+    heading: 'Also: mobility / prehab',
+    bullets: [
+      'Run a 10 min dynamic warm-up before every session (world greatest stretch, 90/90, scap pulls)',
+      'Add 1 dedicated 25 min mobility slot per week',
+      'End every session with 3 min of controlled articular rotations for hips and shoulders'
+    ]
+  },
+  recomp: {
+    heading: 'Also: recomp',
+    bullets: [
+      'Maintenance calories, 2.0-2.2 g/kg protein daily',
+      'Keep the lifts heavy (RPE 7-8), add 2 x zone-2 cardio sessions',
+      'Track weight AND waist weekly - either going down counts'
+    ]
+  },
+  kids: {
+    heading: 'Also: kids fitness (8-14)',
+    bullets: [
+      'Treat the kids angle as its own separate programme - see the Kids plan preset',
+      'Mix play, bodyweight basics (press-ups, squats, hangs), no barbell loading'
+    ]
+  },
+  busy: {
+    heading: 'Also: busy (10 min/day)',
+    bullets: [
+      'On any day you miss the main session, fall back to the 10 x 1-min micro-circuit below',
+      'Mentzer-style: one brief, hard set per movement. Stop at form failure, not at the number.',
+      'Keep a resistance band at your desk so you have no excuse at 3pm'
+    ]
+  }
+};
+
+/* ===========================================================
+   HERO COPY PER GOAL
+   =========================================================== */
+const HERO = {
+  muscle: {h1:["Eat enough. ","Lift heavy",". Sleep."], p:"Three progressive-overload sessions a week is the floor; 4-5 is the ceiling where diminishing returns kick in. Hit a protein target of 1.6-2.2 g per kg bodyweight, sleep 7-9 hours, and run each lift close to failure (RPE 7-9). In 12 weeks a well-fed beginner can gain 3-4 kg of lean mass; intermediates 1-2 kg; advanced trainees under 1 kg. The programme below is built on that pace."},
+  fatloss: {h1:["Diet ","does"," the fat loss. Lifting keeps the muscle."], p:"A sustainable 0.5-1% bodyweight loss per week is the sweet spot: fast enough to see progress, slow enough to keep muscle and training performance. Over 12 weeks that is 4-10 kg for most people. The training below is built to preserve strength and muscle in a deficit; the diet section gives the calorie and protein targets."},
+  strength: {h1:["Low reps. ","Big lifts",". Recover."], p:"Strength is built on heavy compound lifts (3-6 rep range), full recovery between sets (2-5 minutes), and consistent progression week to week. 12 weeks of block periodisation typically adds 5-15% to the main lifts for intermediates. The programme below uses the classic squat/bench/deadlift/press rotation with accessory work to balance it."},
+  athletic: {h1:["Power, ","speed",", and strength together."], p:"Athletic performance is the overlap of strength, power (fast force), speed and conditioning. The plan below prioritises Olympic-style explosive work, heavy lifts and sprint/change-of-direction sessions, with enough aerobic work to recover between efforts. Not for people still learning the basics; see the Beginner strength plan first."},
+  general: {h1:["The ","long game",": strength + cardio + mobility."], p:"General fitness and longevity come from the combination the mortality data keeps pointing to: strength (2-3x per week), zone 2 cardio (150-180 min per week) and mobility. The plan below packages all three into whatever time you have per week, prioritised by evidence for all-cause mortality."},
+  endurance: {h1:["80/20 is ","the rule",". Zone 2, then one hard session."], p:"Most elite endurance athletes train about 80% of their volume at zone 2 (conversational pace) and 20% hard. A 12-week block below for 5-10k targets uses that structure, adds one weekly strength session to keep tendons robust, and progresses mileage by 10% per week."},
+  mobility: {h1:["Move daily, ","load through range",", recover."], p:"Mobility work moves the needle when done daily and loaded, not stretched passively once a week. The programme below combines daily short mobility circuits with strength work through full range (Jefferson curls, split squats, overhead carries) that builds control at the end of the range, where injuries happen."},
+  recomp: {h1:["Hold weight. ","Change body comp"," slowly."], p:"Recomp (losing fat and gaining muscle simultaneously) works best for beginners, returning lifters, and anyone with higher starting bodyfat. It is slow by design: 12 weeks might add 1-2 kg muscle and lose 1-2 kg fat at the same bodyweight. The plan below hits maintenance calories with high protein and 4 strong sessions a week."},
+  kids: {h1:["Move daily, ","make it fun",", keep score."], p:"For ages 8-14 the research is consistent: broad movement variety and plenty of daily activity (60+ min a day) beats any single sport specialisation. The plan below uses fun bodyweight circuits, sport play and a weekly fitness-test day to track four simple benchmarks: press-ups, squats-to-seat, burpees and dead hang. Kids typically make visible progress in 6-8 weeks. Keep it a game, not a grind."},
+  busy: {h1:["10 minutes. ","Every day",". Mentzer-style, one hard set at a time."], p:"Built for parents, shift workers and anyone with no 60-min gym window. Mike Mentzer's Heavy Duty philosophy: one brief, brutal set per movement, taken to form failure, done the moment you've got 60 spare seconds. Stack 10 of those bursts across the day (kettle squats, loo press-ups, desk-band rows) and you'll out-train most people who 'can't find the time'. One weekly bodyweight Tabata is the only scheduled session. Bodyweight only, optional resistance band. Zero warm-up required because every single set IS the warm-up."},
+};
+
+/* ===========================================================
+   OUTCOME TARGETS - what success looks like in 12 weeks
+   =========================================================== */
+function outcomes(goal, inputs) {
+  const bw = inputs.weight;
+  const musclePace = inputs.exp === 'beg' ? '3-4 kg' : inputs.exp === 'int' ? '1-2 kg' : '0.5-1 kg';
+  const map = {
+    muscle: [
+      {metric:"Lean mass gained", target:musclePace, note:"At your experience level. Scale assumes 7+ hrs sleep and hitting the protein target."},
+      {metric:"Bench press", target:"+10-15%", note:"Top-set improvement by week 12 with adequate food."},
+      {metric:"Squat / deadlift", target:"+10-20%", note:"Larger ranges improve faster than smaller ones."},
+      {metric:"Body measurements", target:"+1.5-3 cm arms / chest", note:"Visible change usually kicks in around week 6-8."},
+    ],
+    fatloss: [
+      {metric:"Bodyweight lost", target:`${Math.round(bw*0.06)}-${Math.round(bw*0.1)} kg`, note:"At 0.5-1% bodyweight per week, sustainably. Faster risks muscle loss."},
+      {metric:"Waist circumference", target:"-4 to -8 cm", note:"Often the most accurate visual marker. Measure at navel."},
+      {metric:"Strength retention", target:"≥ 95% of baseline", note:"Goal: lose fat without losing the muscle you built."},
+      {metric:"Resting heart rate", target:"-5 bpm", note:"If you include the zone 2 cardio prescribed."},
+    ],
+    strength: [
+      {metric:"Squat 1RM", target:"+5-15%", note:"Depending on experience level. Beginners gain faster."},
+      {metric:"Bench 1RM", target:"+5-10%", note:"Upper-body lifts progress slower than lower-body."},
+      {metric:"Deadlift 1RM", target:"+5-15%", note:"Often the fastest-progressing lift for most people."},
+      {metric:"Overhead press 1RM", target:"+3-8%", note:"The slowest-progressing main lift."},
+    ],
+    athletic: [
+      {metric:"Vertical jump", target:"+3-6 cm", note:"The clearest athletic power marker."},
+      {metric:"Broad jump", target:"+10-20 cm", note:"Horizontal power complement to vertical."},
+      {metric:"40m sprint", target:"-0.1 to -0.3 sec", note:"Time trial improvement by week 12."},
+      {metric:"Repeat sprint ability", target:"+1-2 reps", note:"At the same recovery and quality threshold."},
+    ],
+    general: [
+      {metric:"VO2 max (est.)", target:"+2-5 ml/kg/min", note:"Via zone 2 + weekly Tabata (8 x 20 sec all-out / 10 sec rest on bike or rower). Strongest longevity marker."},
+      {metric:"2km row time", target:"-15 to -45 sec", note:"Benchmark on week 1, re-test week 12. Men: aim sub-8:00 by the end. Women: aim sub-9:00."},
+      {metric:"1km ski-erg time", target:"-10 to -30 sec", note:"Re-test every 4 weeks. A clean single-piece effort, no breaks."},
+      {metric:"Bike distance (40 min zone 2)", target:"+1.5-3 km", note:"Same heart-rate ceiling, more distance = aerobic engine improving."},
+      {metric:"Back squat (or goblet squat)", target:"+10-15% load", note:"Add weight whenever all sets hit all reps clean at RPE 7-8."},
+      {metric:"Sit and reach", target:"Fingertips below knees -> to toes", note:"Hold the deepest point for 10 sec. Where did you reach in week 1 vs week 12?"},
+      {metric:"Paleo squat hold", target:"2 min unbroken", note:"Deep ass-to-grass squat, feet flat, no support. Add 15 sec per week until you hold 2 min."},
+      {metric:"Grip strength", target:"+5-10%", note:"Dead hang from bar for time; test week 1 and week 12. Predicts mortality independently."},
+      {metric:"Resting heart rate", target:"-3 to -8 bpm", note:"Improves in parallel with aerobic fitness. Measure first thing on waking."},
+      {metric:"Bodyfat %", target:"-1 to -3%", note:"Via the training stimulus plus moderate dietary attention."},
+    ],
+    endurance: [
+      {metric:"5k time", target:"-45 to -90 sec", note:"For a trained-but-untested runner, in 12 weeks of structured work."},
+      {metric:"Weekly mileage", target:"Up to 40-50 km", note:"Progressing roughly 10% per week from your current base."},
+      {metric:"Resting heart rate", target:"-5 to -10 bpm", note:"A clear sign the cardiac adaptation is happening."},
+      {metric:"Zone 2 pace", target:"+10-20 sec/km", note:"Running the same conversational effort at a quicker pace is the real endurance gain."},
+    ],
+    mobility: [
+      {metric:"Overhead squat depth", target:"Full depth, arms overhead", note:"The headline marker of overall mobility quality."},
+      {metric:"Jefferson curl ROM", target:"Fingertips to floor", note:"Loaded spinal flexion built up safely over the block."},
+      {metric:"ATG split squat depth", target:"Hamstring touches calf", note:"The gold standard for knee and hip mobility combined."},
+      {metric:"Shoulder flexion", target:"Arms to ears, flat back", note:"Measure against a wall; most desk workers lose this first."},
+    ],
+    recomp: [
+      {metric:"Bodyweight change", target:"±1 kg", note:"Weight holding roughly steady is a sign the recomp is working."},
+      {metric:"Lean mass", target:"+1-2 kg", note:"Visible on body-composition scan or by measurements."},
+      {metric:"Bodyfat %", target:"-1 to -3%", note:"Fat coming off while scale weight holds."},
+      {metric:"Main lifts", target:"+5-10%", note:"Strength going up on maintenance calories is the recomp signature."},
+    ],
+    kids: [
+      {metric:"Press-ups (max reps)", target:"+8-15 reps", note:"Starting from 0-3? +8 reps is huge. Starting from 20+? +5 reps."},
+      {metric:"Squats to seat (1 min)", target:"+15-25 reps", note:"Scale to kid's bodyweight and age. Full depth, no bouncing."},
+      {metric:"Burpees (1 min)", target:"+4-8 reps", note:"Technique first. A clean 15 beats a messy 25."},
+      {metric:"Dead hang (max sec)", target:"+20-45 sec", note:"Biggest relative gain often comes here. Grip strength scales fast at this age."},
+    ],
+    busy: [
+      {metric:"Press-ups (max unbroken)", target:"+8-15 reps", note:"Baseline test week 1, re-test week 12. Chest to floor, no pause."},
+      {metric:"Bodyweight squats (1 min max)", target:"+10-25 reps", note:"Deep, steady pace, no bounce. Count only full-depth reps."},
+      {metric:"Dead hang (grip)", target:"+15-30 sec", note:"From any bar at home or in a park. Feet off the ground."},
+      {metric:"Plank hold", target:"+20-45 sec", note:"Elbows under shoulders, straight line head to heel, don't let hips sag."},
+      {metric:"Lunges (1 min alternating)", target:"+8-14 reps", note:"Back knee kisses the floor each rep. Stand tall between."},
+      {metric:"Weekly Tabata score", target:"+2-4 full rounds", note:"Use squats or burpees. Count rounds completed before pace drops noticeably."},
+      {metric:"Habit (micro-sessions logged)", target:"At least 50 of 70/wk", note:"Tracker: up to 10 slots per day x 7 days = 70. Hit 70% and you win."},
+    ],
+  };
+  return map[goal];
+}
+
+/* ===========================================================
+   EXERCISE LIBRARY (filtered by equipment / injury)
+   =========================================================== */
+const EX = {
+  squat: {name:"Back squat", home:"Goblet squat", bw:"Bulgarian split squat", knee:"Box squat (shortened ROM)"},
+  deadlift: {name:"Deadlift", home:"Dumbbell / trap bar deadlift", bw:"Single-leg Romanian deadlift", back:"Trap bar deadlift"},
+  bench: {name:"Bench press", home:"Dumbbell bench press", bw:"Push-up variations", shoulder:"Floor press"},
+  ohp: {name:"Overhead press", home:"Seated dumbbell press", bw:"Pike push-up", shoulder:"Landmine press"},
+  row: {name:"Barbell row", home:"One-arm dumbbell row", bw:"Inverted row"},
+  pull: {name:"Pull-up / chin-up", home:"Band-assisted pull-up", bw:"Pull-up or inverted row"},
+  lunge: {name:"Walking lunge", home:"Dumbbell reverse lunge", bw:"Reverse lunge", knee:"Step-up (low box)"},
+  rdl: {name:"Romanian deadlift", home:"Dumbbell RDL", bw:"Single-leg RDL"},
+  hinge: {name:"Hip thrust", home:"Dumbbell hip thrust", bw:"Glute bridge"},
+  carry: {name:"Loaded carry (farmer / suitcase)", home:"Dumbbell farmer carry", bw:"Heavy backpack carry"},
+  plyo: {name:"Box jump", home:"Broad jump", bw:"Jump squat"},
+  clean: {name:"Hang clean", home:"Dumbbell clean", bw:"Explosive broad jump"},
+  pres_push: {name:"Plyo push-up", home:"Clap push-up", bw:"Clap push-up"},
+  core: {name:"Hanging leg raise", home:"Dead bug", bw:"Hollow body hold"},
+  pallof: {name:"Pallof press (cable)", home:"Band Pallof press", bw:"Side plank + reach"},
+  cardio_z2: {name:"Zone 2 cardio (bike / jog / rower)", home:"Zone 2 jog or bike", bw:"Zone 2 brisk walk or jog"},
+  sprint: {name:"Sprint (40m)", home:"Hill sprint", bw:"Hill sprint"},
+  mobility: {name:"Mobility circuit", home:"Mobility circuit", bw:"Mobility circuit"},
+  jeff: {name:"Jefferson curl (light)", home:"Jefferson curl (DB)", bw:"Jefferson curl (bodyweight)"},
+  atg: {name:"ATG split squat", home:"ATG split squat", bw:"ATG split squat"},
+};
+function pickEx(key, inputs) {
+  const e = EX[key]; if (!e) return {name:key, note:""};
+  let name = e.name;
+  if (inputs.skip.includes('knee') && e.knee) name = e.knee;
+  else if (inputs.skip.includes('back') && e.back) name = e.back;
+  else if (inputs.skip.includes('shoulder') && e.shoulder) name = e.shoulder;
+  else if (inputs.eq === 'bw') name = e.bw;
+  else if (inputs.eq === 'home' && e.home) name = e.home;
+  return {name};
+}
+
+/* ===========================================================
+   TRAINING SPLIT TEMPLATES (by goal × days)
+   Each session = {theme, focus, dur, blocks:[{name, sets, reps, note?}]}
+   ===========================================================*/
+function buildTraining(inputs) {
+  const g = inputs.goal, d = parseInt(inputs.days), exp = inputs.exp;
+  const sets = exp === 'beg' ? 3 : exp === 'int' ? 4 : 5;
+  // Hypertrophy rep ranges
+  const H = sets + ' sets', MREPS = '8-12', SREPS = '3-6', EREPS = '12-20';
+  const e = (k) => pickEx(k, inputs).name;
+  const sess = {
+    fullA: {theme:"Full body A", focus:"Squat-focused + push", dur:"50-60 min", blocks:[
+      {name:e('squat'), sets, reps:'5-8', note:"Main lift - add weight each week"},
+      {name:e('bench'), sets, reps:'6-10'},
+      {name:e('row'), sets, reps:'8-12'},
+      {name:e('lunge'), sets:2, reps:'10/leg'},
+      {name:e('core'), sets:3, reps:'30-45 sec'},
+    ]},
+    fullB: {theme:"Full body B", focus:"Hinge-focused + pull", dur:"50-60 min", blocks:[
+      {name:e('deadlift'), sets, reps:SREPS, note:"Main lift - RPE 7-8"},
+      {name:e('ohp'), sets, reps:'6-10'},
+      {name:e('pull'), sets, reps:'5-10'},
+      {name:e('rdl'), sets:3, reps:'8-10'},
+      {name:e('carry'), sets:3, reps:'30 m'},
+    ]},
+    upperA: {theme:"Upper body", focus:"Horizontal push/pull", dur:"50-60 min", blocks:[
+      {name:e('bench'), sets:sets+1, reps:'6-10'},
+      {name:e('row'), sets, reps:'8-12'},
+      {name:e('ohp'), sets:3, reps:'8-12'},
+      {name:e('pull'), sets:3, reps:'max'},
+      {name:"Biceps curl + triceps extension superset", sets:3, reps:'10-15'},
+    ]},
+    lowerA: {theme:"Lower body", focus:"Squat-focused", dur:"50-60 min", blocks:[
+      {name:e('squat'), sets:sets+1, reps:'5-8'},
+      {name:e('rdl'), sets, reps:'8-10'},
+      {name:e('lunge'), sets:3, reps:'10/leg'},
+      {name:e('hinge'), sets:3, reps:'10-12'},
+      {name:e('core'), sets:3, reps:'30-45 sec'},
+    ]},
+    upperB: {theme:"Upper body (pull emphasis)", focus:"Back thickness + arms", dur:"50-60 min", blocks:[
+      {name:e('pull'), sets:sets+1, reps:'5-10'},
+      {name:e('row'), sets, reps:'8-12'},
+      {name:"Face pull", sets:3, reps:'15'},
+      {name:e('bench'), sets:3, reps:'6-10'},
+      {name:"Hammer curl", sets:3, reps:'10-12'},
+    ]},
+    lowerB: {theme:"Lower body (hinge)", focus:"Deadlift-focused", dur:"50-60 min", blocks:[
+      {name:e('deadlift'), sets:sets+1, reps:SREPS},
+      {name:e('squat'), sets:3, reps:'8-10', note:"Lighter today - RPE 7"},
+      {name:e('hinge'), sets, reps:'10-12'},
+      {name:e('lunge'), sets:3, reps:'10/leg'},
+      {name:e('core'), sets:3, reps:'30-45 sec'},
+    ]},
+    power: {theme:"Power + speed", focus:"Explosive strength", dur:"45-55 min", blocks:[
+      {name:e('clean'), sets:5, reps:'3', note:"Triple extension - full intent"},
+      {name:e('plyo'), sets:4, reps:'4'},
+      {name:e('sprint'), sets:6, reps:'40 m - full recovery'},
+      {name:e('core'), sets:3, reps:'10-12'},
+    ]},
+    z2cardio: {theme:"Zone 2 cardio", focus:"Aerobic base (track distance each week)", dur:"45-60 min", blocks:[
+      {name:e('cardio_z2'), sets:1, reps:'40-60 min', note:"Hold a conversation. Log the distance covered on bike / rower each session - that's your aerobic-engine scorecard."},
+      {name:"Paleo squat hold", sets:1, reps:'60-120 sec', note:"End of session. Deep ass-to-grass squat, feet flat, no support."},
+      {name:e('mobility'), sets:1, reps:'5-10 min cool-down'},
+    ]},
+    intervals: {theme:"Tabata + intervals", focus:"VO2 max work (weekly high-intensity hit)", dur:"30-40 min", blocks:[
+      {name:"Warm-up on bike or rower", sets:1, reps:'10 min progressive'},
+      {name:"Tabata (bike, rower or ski-erg)", sets:1, reps:'8 x 20s all-out / 10s rest', note:"4 min total, protocol named after Dr Izumi Tabata. Pick ONE machine per session. Score = total calories or distance."},
+      {name:"4 min hard / 3 min easy (run, bike or row)", sets:3, reps:'3 x 4', note:"After 2 min rest post-Tabata. RPE 8-9 on the hard blocks."},
+      {name:"Cool-down + sit-and-reach", sets:1, reps:'5-8 min', note:"Finish with 3 x 10 sec holds at your deepest sit-and-reach point."},
+    ]},
+    longrun: {theme:"Long run", focus:"Aerobic endurance", dur:"60-90 min", blocks:[
+      {name:"Steady zone 2 run", sets:1, reps:'60-90 min', note:"Build 10% per week"},
+    ]},
+    tempo: {theme:"Tempo run", focus:"Threshold", dur:"45 min", blocks:[
+      {name:"Warm-up", sets:1, reps:'15 min easy'},
+      {name:"Tempo (comfortably hard)", sets:1, reps:'20 min'},
+      {name:"Cool-down", sets:1, reps:'10 min easy'},
+    ]},
+    mob_daily: {theme:"Mobility circuit", focus:"Daily short routine", dur:"20 min", blocks:[
+      {name:e('jeff'), sets:3, reps:'8'},
+      {name:e('atg'), sets:3, reps:'8/leg'},
+      {name:"Shoulder CARs", sets:2, reps:'5/side'},
+      {name:"90-90 hip switch", sets:2, reps:'10'},
+      {name:"Deep squat hold", sets:3, reps:'30-60 sec'},
+    ]},
+    mob_loaded: {theme:"Loaded mobility strength", focus:"Strength through range", dur:"45 min", blocks:[
+      {name:e('jeff'), sets:4, reps:'6-8'},
+      {name:e('atg'), sets:4, reps:'8/leg'},
+      {name:e('pres_push'), sets:3, reps:'6-10', note:"Scap push-ups if advanced"},
+      {name:"Overhead carry", sets:3, reps:'30 m'},
+      {name:"Bird dog", sets:3, reps:'10/side'},
+    ]},
+
+    /* Kids fitness sessions (ages 8-14): fun first, bodyweight, game-based. */
+    kids_strength: {theme:"Fun strength circuit", focus:"Bodyweight patterns, game-style", dur:"25-35 min", blocks:[
+      {name:"Warm-up: tag game or skipping", sets:1, reps:'5 min', note:"Laughing is a good sign"},
+      {name:"Press-ups (knees OK)", sets:3, reps:'5-10', note:"Rest 60 sec between sets"},
+      {name:"Squats to a seat", sets:3, reps:'10-15', note:"Touch the seat lightly, stand tall"},
+      {name:"Dead hang from bar", sets:3, reps:'10-20 sec'},
+      {name:"Bear crawl relay", sets:2, reps:'10 m x 2', note:"Make it a race with a sibling or parent"},
+      {name:"Plank (knees OK)", sets:2, reps:'20-30 sec'},
+    ]},
+    kids_cardio: {theme:"Active play", focus:"Any sport or game, 45-60 min", dur:"45-60 min", blocks:[
+      {name:"Football, tag, scootering, swimming, bike ride, park play", sets:1, reps:'45-60 min', note:"If they're out of breath and smiling, it counts"},
+      {name:"Cool down: walk home + stretch", sets:1, reps:'5 min'},
+    ]},
+    kids_test: {theme:"Fitness test day", focus:"Re-test the 4 benchmarks", dur:"20 min", blocks:[
+      {name:"Warm-up jog + mobility", sets:1, reps:'5 min'},
+      {name:"Press-ups (max reps, no rest)", sets:1, reps:'1 set', note:"Full range, chest to floor"},
+      {name:"Squats to a seat in 1 min (max reps)", sets:1, reps:'1 min'},
+      {name:"Dead hang (max time)", sets:1, reps:'1 attempt', note:"Overhand grip, feet off floor"},
+      {name:"Burpees in 1 min (max reps)", sets:1, reps:'1 min', note:"Technique counts, chest to floor"},
+      {name:"Celebrate progress - write numbers on the tracker", sets:1, reps:''},
+    ]},
+    kids_skills: {theme:"Skills + coordination", focus:"Balance, agility, coordination", dur:"20-30 min", blocks:[
+      {name:"Single-leg balance (eyes open / closed)", sets:3, reps:'30 sec each leg'},
+      {name:"Skipping rope", sets:3, reps:'30-60 sec'},
+      {name:"Ladder / cone drills", sets:3, reps:'20 sec on, 40 sec off'},
+      {name:"Jumping (broad + vertical)", sets:3, reps:'5', note:"Land softly, stick it"},
+      {name:"Hand-eye game (ball against wall)", sets:1, reps:'5-10 min'},
+    ]},
+
+    /* Busy / 10-min-a-day sessions: Mentzer Heavy Duty one-set-to-failure + exercise snacks */
+    busy_daily: {theme:"Daily 10 x 1-min micro-circuit", focus:"Mon-Fri. Mentzer-style: 10 x 60-sec bursts scattered across the day. One hard set each, taken to form failure. No warm-up needed, every set IS the warm-up.", dur:"10 min total, scattered", blocks:[
+      {name:"1. Kettle squats", sets:1, reps:'60 sec max', note:"While the kettle boils. Full-depth bodyweight squats, controlled pace."},
+      {name:"2. Doorway / counter press-ups", sets:1, reps:'60 sec max, 1 set to failure', note:"Whenever you pass a door frame or kitchen counter. Chest to hands, no bounce."},
+      {name:"3. Resistance band row (or doorway pull)", sets:1, reps:'60 sec, 1 set to failure', note:"Band anchored in a door. Squeeze shoulder blades. If no band: 60 sec dead hang."},
+      {name:"4. Alternating lunges", sets:1, reps:'60 sec, each leg', note:"In the hallway, kitchen, wherever. Back knee kisses the floor."},
+      {name:"5. Band pull-apart (or scapula squeeze)", sets:1, reps:'60 sec, slow + controlled', note:"Shoulder prehab. Band at chest height, arms out wide and back."},
+      {name:"6. Plank or side-plank hold", sets:1, reps:'60 sec max hold', note:"Switch sides each day. Don't sag at the hips."},
+      {name:"7. Glute bridge (band around knees for extra)", sets:1, reps:'60 sec steady reps', note:"Squeeze glutes hard at the top, 1-sec pause each rep."},
+      {name:"8. Crunch + leg raise superset", sets:1, reps:'60 sec max combined reps', note:"30 sec each. Lower back glued to the floor."},
+      {name:"9. Calf raises", sets:1, reps:'60 sec steady reps', note:"At the stove, on a step, barefoot ideally. Full ROM."},
+      {name:"10. Dead hang or wall sit", sets:1, reps:'60 sec max hold', note:"Grip + quad finisher. From any bar / doorway, or sit against the wall."},
+    ]},
+    busy_tabata: {theme:"Saturday bodyweight Tabata", focus:"Your weekly high-intensity hit. 4 minutes of work, 10-min total session.", dur:"10 min total", blocks:[
+      {name:"Warm-up: marching + arm swings", sets:1, reps:'2 min', note:"Get the heart rate up, mobilise shoulders and hips."},
+      {name:"Tabata: squats + burpees alternating", sets:1, reps:'8 x 20 sec work / 10 sec rest (4 min total)', note:"Rounds 1,3,5,7 = squats. Rounds 2,4,6,8 = burpees. Count total reps as your score."},
+      {name:"Cool-down: walk + paleo-squat hold", sets:1, reps:'3-4 min', note:"Easy walk 2 min, then sit in deep squat hold for 60-90 sec."},
+    ]},
+    busy_sunday: {theme:"Sunday mobility walk", focus:"Active recovery + mobility re-set", dur:"15-30 min", blocks:[
+      {name:"Easy walk outside", sets:1, reps:'15-30 min', note:"Zone 1-2 pace, chat pace. Longest you can manage with the kids / dog."},
+      {name:"5 x cat-cow + world's greatest stretch each side", sets:1, reps:'5 min', note:"End-of-week spine and hip reset."},
+    ]},
+  };
+
+  // Splits
+  const split = {
+    muscle: {2:['fullA','fullB'], 3:['fullA','fullB','fullA'], 4:['upperA','lowerA','upperB','lowerB'], 5:['upperA','lowerA','upperB','lowerB','fullA'], 6:['upperA','lowerA','upperB','lowerB','fullA','z2cardio']},
+    fatloss: {2:['fullA','fullB'], 3:['fullA','fullB','z2cardio'], 4:['fullA','z2cardio','fullB','intervals'], 5:['upperA','lowerA','z2cardio','fullA','intervals'], 6:['upperA','lowerA','z2cardio','upperB','lowerB','intervals']},
+    strength: {2:['fullA','fullB'], 3:['fullA','fullB','fullA'], 4:['lowerA','upperA','lowerB','upperB'], 5:['lowerA','upperA','lowerB','upperB','power'], 6:['lowerA','upperA','lowerB','upperB','power','z2cardio']},
+    athletic: {2:['power','fullB'], 3:['power','fullA','fullB'], 4:['power','lowerA','intervals','upperA'], 5:['power','lowerA','intervals','upperA','fullB'], 6:['power','lowerA','intervals','upperA','fullB','z2cardio']},
+    general: {2:['fullA','z2cardio'], 3:['fullA','z2cardio','fullB'], 4:['fullA','z2cardio','fullB','intervals'], 5:['upperA','lowerA','z2cardio','fullB','intervals'], 6:['upperA','lowerA','z2cardio','upperB','lowerB','intervals']},
+    endurance: {2:['longrun','intervals'], 3:['longrun','intervals','z2cardio'], 4:['longrun','intervals','z2cardio','fullA'], 5:['longrun','intervals','z2cardio','tempo','fullA'], 6:['longrun','intervals','z2cardio','tempo','fullA','z2cardio']},
+    mobility: {2:['mob_loaded','fullA'], 3:['mob_loaded','mob_daily','fullA'], 4:['mob_loaded','fullA','mob_daily','fullB'], 5:['mob_loaded','fullA','mob_daily','fullB','z2cardio'], 6:['mob_loaded','fullA','mob_daily','fullB','z2cardio','mob_daily']},
+    recomp: {2:['fullA','fullB'], 3:['fullA','fullB','z2cardio'], 4:['upperA','lowerA','upperB','lowerB'], 5:['upperA','lowerA','upperB','lowerB','z2cardio'], 6:['upperA','lowerA','upperB','lowerB','z2cardio','intervals']},
+    kids: {2:['kids_strength','kids_cardio'], 3:['kids_strength','kids_cardio','kids_test'], 4:['kids_strength','kids_cardio','kids_skills','kids_test'], 5:['kids_strength','kids_cardio','kids_skills','kids_cardio','kids_test'], 6:['kids_strength','kids_cardio','kids_skills','kids_strength','kids_cardio','kids_test']},
+    /* Busy: always the same 3-session week regardless of the days/wk picker.
+       Hero makes clear it's 10 min/day, scattered. */
+    busy: {2:['busy_daily','busy_tabata'], 3:['busy_daily','busy_tabata','busy_sunday'], 4:['busy_daily','busy_tabata','busy_sunday'], 5:['busy_daily','busy_tabata','busy_sunday'], 6:['busy_daily','busy_tabata','busy_sunday']},
+  };
+  return split[g][d].map(k => sess[k]);
+}
+
+/* ===========================================================
+   DIET PLAN - targets + sample meals
+   =========================================================== */
+function dietCalcs(inputs) {
+  if (inputs.goal === 'kids') return null; // handled separately
+  const bw = inputs.weight, ht = inputs.height, age = inputs.age;
+  const sexAdd = inputs.sex === 'm' ? 5 : -161;
+  const bmr = Math.round(10*bw + 6.25*ht - 5*age + sexAdd);
+  // Busy micro-workouts: much lower training volume, so use a lower activity multiplier
+  const actMult = inputs.goal === 'busy' ? 1.4 : 1.55;
+  const tdee = Math.round(bmr * actMult);
+  let target = tdee;
+  if (inputs.goal === 'fatloss') target = Math.round(tdee * 0.8);
+  else if (inputs.goal === 'muscle') target = Math.round(tdee * 1.1);
+  else if (inputs.goal === 'recomp' || inputs.goal === 'busy') target = tdee;
+  const protein = Math.round(bw * (inputs.goal === 'fatloss' ? 2.2 : inputs.goal === 'muscle' ? 2.0 : inputs.goal === 'busy' ? 1.8 : 1.8));
+  return {bmr, tdee, target, protein};
+}
+
+function dietMeals(inputs) {
+  if (inputs.goal === 'kids') {
+    return {
+      dayA: {
+        title:"Training day",
+        sub:"Normal family meals, extra snack around activity",
+        meals:[
+          {label:"Breakfast", text:"Porridge + fruit + a glass of milk (or fortified alternative)", macros:"Slow carbs + calcium"},
+          {label:"School / morning snack", text:"Banana or apple + a small handful of nuts (if no allergy)", macros:"Fruit + fats"},
+          {label:"Lunch", text:"Sandwich with chicken/tuna/egg/cheese + salad + yoghurt + fruit", macros:"Balanced plate"},
+          {label:"Pre-training snack", text:"Jam on toast or a banana, 30-60 min before", macros:"Quick energy"},
+          {label:"Dinner", text:"Protein (meat/fish/beans) + potatoes/rice/pasta + at least half the plate as veg", macros:"Full plate"},
+          {label:"Drink", text:"Water with every meal and training. Milk or fortified alternative daily.", macros:""},
+        ],
+      },
+      dayB: {
+        title:"Rest / school day",
+        sub:"Same shape, slightly less at snacks",
+        meals:[
+          {label:"Breakfast", text:"Eggs on toast + fruit, or wholegrain cereal with milk", macros:""},
+          {label:"Lunch", text:"Protein + carbs + salad + fruit (school lunch or packed)", macros:""},
+          {label:"After-school snack", text:"Oatcakes with peanut butter, or fruit + yoghurt", macros:""},
+          {label:"Dinner", text:"Family dinner: protein + wholegrain + 2 vegetables", macros:""},
+          {label:"Drink", text:"Water as main drink. Limit juice and squash; no energy drinks.", macros:""},
+        ],
+      },
+    };
+  }
+  const d = inputs.diet;
+  const proteins = {
+    omni: {breakfast:"3 eggs + 2 slices turkey bacon", lunch:"Chicken breast (200g) + rice + veg", snack:"Greek yoghurt + berries + nuts", dinner:"Salmon (180g) + sweet potato + salad", preworkout:"Scoop whey + banana"},
+    pesc: {breakfast:"3 eggs scrambled + smoked salmon", lunch:"Tuna salad (2 tins) + wholegrain pitta", snack:"Cottage cheese + pineapple", dinner:"Baked cod (200g) + quinoa + greens", preworkout:"Scoop whey + banana"},
+    veg: {breakfast:"Greek yoghurt bowl + oats + nuts + honey", lunch:"Halloumi + chickpea + veg bowl", snack:"Protein shake + apple", dinner:"Lentil dahl + paneer + rice", preworkout:"Scoop whey + banana"},
+    vegan: {breakfast:"Tofu scramble + sourdough + avocado", lunch:"Tempeh stir fry + rice + edamame", snack:"Soy yoghurt + peanut butter + banana", dinner:"Seitan or TVP chilli + rice", preworkout:"Pea/soy protein shake + oats"},
+  }[d];
+  return {
+    dayA: {
+      title:"Day A: Training day",
+      sub:"Higher calories, time most carbs around training",
+      meals:[
+        {label:"Breakfast", text:proteins.breakfast, macros:"~35g P"},
+        {label:"Pre-workout (90 min before)", text:proteins.preworkout, macros:"~30g P + fast carbs"},
+        {label:"Post-workout / Lunch", text:proteins.lunch, macros:"~45g P + carbs"},
+        {label:"Snack", text:proteins.snack, macros:"~20g P"},
+        {label:"Dinner", text:proteins.dinner, macros:"~40g P + veg"},
+      ],
+    },
+    dayB: {
+      title:"Day B: Rest day",
+      sub:"Slightly lower calories, protein stays the same",
+      meals:[
+        {label:"Breakfast", text:proteins.breakfast + " (smaller portion)", macros:"~30g P"},
+        {label:"Lunch", text:proteins.lunch, macros:"~40g P"},
+        {label:"Snack", text:proteins.snack, macros:"~20g P"},
+        {label:"Dinner", text:proteins.dinner, macros:"~40g P + veg"},
+        {label:"Evening", text:"Herbal tea; cottage cheese or Greek yoghurt if hungry", macros:"~15g P (optional)"},
+      ],
+    },
+  };
+}
+
+/* ===========================================================
+   SUPPLEMENTS - prioritised per goal
+   =========================================================== */
+const SUPPS = {
+  muscle: [
+    {name:"Protein powder (whey or plant)", dose:"20-40g per serve to hit 1.6-2.2 g/kg total daily", note:"Not optional. Highest leverage supplement for muscle gain."},
+    {name:"Creatine monohydrate", dose:"5g daily, any time", note:"Cheapest, most-studied performance supplement. No loading needed."},
+    {name:"Omega-3 (EPA + DHA)", dose:"2-3g daily", note:"Recovery, soreness, joint support."},
+    {name:"Vitamin D3 (if deficient)", dose:"2,000-5,000 IU daily with K2", note:"Deficiency impairs strength and recovery."},
+    {name:"Caffeine (optional pre-workout)", dose:"150-200mg, 30-45 min pre-training", note:"Genuine performance boost. Not within 8-10 hrs of bed."},
+  ],
+  fatloss: [
+    {name:"Protein powder", dose:"To hit 2.0-2.2 g/kg bodyweight daily", note:"Satiety + muscle sparing in a deficit. The non-negotiable."},
+    {name:"Creatine monohydrate", dose:"5g daily", note:"Preserves strength and lean mass in a calorie deficit."},
+    {name:"Caffeine", dose:"150-200mg pre-training", note:"Modest metabolic lift + genuine performance boost."},
+    {name:"Omega-3 (EPA)", dose:"2g EPA daily", note:"Helps with mood during the hungrier phases of a cut."},
+  ],
+  strength: [
+    {name:"Creatine monohydrate", dose:"5g daily", note:"Directly enhances phosphocreatine system - strength gains."},
+    {name:"Protein powder", dose:"To hit 1.8-2.0 g/kg total daily", note:"Recovery between heavy sessions."},
+    {name:"Caffeine", dose:"200-300mg, 30-45 min pre-training", note:"Noticeable rep increase on heavy sets."},
+    {name:"Beta-alanine", dose:"3-5g daily (split to avoid tingling)", note:"Helpful on back-off sets in the 10-20 rep range."},
+  ],
+  athletic: [
+    {name:"Creatine monohydrate", dose:"5g daily", note:"Benefits explosive, repeat-effort athletes especially."},
+    {name:"Caffeine", dose:"200-300mg pre-training", note:"Classic ergogenic. Dose individualised."},
+    {name:"Protein powder", dose:"To hit 1.6-2.0 g/kg daily", note:"Recovery between training blocks."},
+    {name:"Beta-alanine", dose:"3-5g daily", note:"Helps 60-240 sec work capacity (repeat-sprint)."},
+    {name:"Electrolytes", dose:"Pre and intra-training in hot conditions", note:"Sodium 500-1000mg + potassium for long or hot sessions."},
+  ],
+  general: [
+    {name:"Omega-3 (EPA + DHA)", dose:"2g daily", note:"Cardiovascular, cognitive and joint support."},
+    {name:"Vitamin D3 + K2", dose:"2,000-5,000 IU D3, 100mcg K2", note:"Correct deficiency; benefits mood, bone and immunity."},
+    {name:"Creatine monohydrate", dose:"5g daily", note:"Muscle, bone, cognition. Safest well-studied supplement."},
+    {name:"Protein powder (optional)", dose:"As needed to hit 1.4-1.8 g/kg daily", note:"Only if your food intake is short."},
+  ],
+  endurance: [
+    {name:"Carbohydrate drink mix (intra-session)", dose:"30-60g carbs/hour for runs > 60 min", note:"Maintains pace and reduces perceived effort on long runs."},
+    {name:"Electrolytes", dose:"500-1000mg sodium per hour of running", note:"Especially in heat or sweat-heavy sessions."},
+    {name:"Iron (women especially; test first)", dose:"Only supplement if ferritin is low on bloods", note:"Low iron is common in endurance athletes and blunts aerobic performance."},
+    {name:"Caffeine", dose:"3-6 mg/kg, 30-60 min pre-race", note:"One of the few supplements with repeated meta-analysis evidence for endurance."},
+    {name:"Omega-3", dose:"2g daily", note:"Reduces inflammation from high-volume training."},
+  ],
+  mobility: [
+    {name:"Collagen peptides + Vitamin C", dose:"15g collagen + 50mg vitamin C, 30-60 min pre-training", note:"Emerging evidence for tendon / ligament collagen synthesis when loaded afterwards."},
+    {name:"Magnesium glycinate", dose:"200-400mg nightly", note:"Muscle relaxation and sleep quality."},
+    {name:"Omega-3", dose:"2-3g daily", note:"Joint inflammation markers improve with consistent dosing."},
+    {name:"Vitamin D3 + K2", dose:"2,000-5,000 IU + 100mcg K2", note:"Bone, muscle and joint health."},
+  ],
+  recomp: [
+    {name:"Protein powder", dose:"To hit 2.0-2.2 g/kg daily", note:"The single most important lever in a recomp."},
+    {name:"Creatine monohydrate", dose:"5g daily", note:"Supports both the strength and muscle-sparing sides."},
+    {name:"Omega-3", dose:"2-3g daily", note:"Supports recovery and insulin sensitivity."},
+    {name:"Vitamin D3 + K2", dose:"2,000-5,000 IU daily", note:"Supports strength and bone density."},
+  ],
+  kids: [
+    {name:"Food first - no sports supplements", dose:"Not recommended for under-16s", note:"Kids do not need protein powder, creatine or pre-workouts. Normal food easily covers needs at this age."},
+    {name:"Vitamin D3 (if the GP recommends)", dose:"400 IU daily in UK winter (NHS guidance)", note:"The one supplement the NHS does recommend for all under-5s and for older kids in winter months."},
+    {name:"Water", dose:"Small sips often during and after training", note:"Avoid sports drinks for kids unless training for 60+ minutes in heat."},
+  ],
+  busy: [
+    {name:"Protein powder (whey or plant)", dose:"1-2 scoops/day to hit ~1.8 g/kg protein", note:"Shortcut to the protein target when you're eating on the hoof. Not optional if hitting protein from food is hard."},
+    {name:"Creatine monohydrate", dose:"5g daily, any time", note:"Mentzer-style brief high-intensity work gets a real boost from creatine. Cheapest, most-studied supplement."},
+    {name:"Vitamin D3", dose:"1,000-2,000 IU daily with K2", note:"Especially Oct-Mar in the UK when sunlight is scarce. Supports recovery and immunity."},
+  ],
+};
+
+/* ===========================================================
+   GUIDELINES: DO / DON'T per goal
+   =========================================================== */
+const GUIDE = {
+  muscle: {
+    do: ["Add weight or a rep each week on the main lifts.", "Sleep 7-9 hours; muscle is built in sleep.", "Eat in a small surplus (10-15%); more is just fat.", "Train each muscle 2x per week minimum.", "Progress is slow; track it."],
+    dont: ["Train in a calorie deficit while trying to build muscle (unless true beginner).", "Change your programme every 2 weeks; stick with it 8-12.", "Max out singles every session; stay at RPE 7-9.", "Skip compound lifts for only isolation work.", "Forget to warm up the main lift properly."],
+  },
+  fatloss: {
+    do: ["Weigh yourself daily, use a weekly average.", "Walk 8-12k steps a day outside of training.", "Keep lifting heavy to preserve muscle.", "Prioritise protein and fibre at every meal.", "Plan a diet break every 6-8 weeks."],
+    dont: ["Do excessive cardio hoping it replaces diet; it won't.", "Cut carbs to zero unless you have a reason; it tanks training.", "Weigh yourself after a cheat meal or big workout; noise.", "Drop calories below 70% of TDEE; muscle loss kicks in.", "Rely on fasting alone without hitting protein."],
+  },
+  strength: {
+    do: ["Follow a written programme (5/3/1, Starting Strength, Texas Method).", "Rest 2-5 minutes between heavy working sets.", "Track every main set to the nearest rep and weight.", "Warm up with a progressive ramp-up on the main lift.", "Train the big lifts at least every 5 days."],
+    dont: ["Train to failure on compound lifts regularly; it wrecks recovery.", "Skip accessories; your weak points will stall the big lifts.", "Change technique cues every session; drill one at a time.", "Deadlift heavy more than once a week in a block.", "Grind reps at RPE 10; leave 1-2 reps in the tank."],
+  },
+  athletic: {
+    do: ["Train power work when fresh (first in the session).", "Prioritise technique on jumps and sprints; full intent every rep.", "Deload every 4-6 weeks or performance stalls.", "Use heart rate or HRV to spot overreaching early.", "Sleep like a pro; it is the difference-maker."],
+    dont: ["Stack power + heavy + conditioning in the same session.", "Train speed when fatigued; stop when times drop off.", "Ignore movement quality to add load.", "Chase intensity and skip aerobic base work.", "Max out jumps or sprints on back-to-back days."],
+  },
+  general: {
+    do: [
+      "Mix strength (2-3x/week) with zone 2 cardio (150-180 min/week) and 1 weekly Tabata (8 rounds of 20 sec all-out / 10 sec rest on a bike, rower or ski-erg).",
+      "Benchmark week 1: 2km row, 1km ski-erg, 40 min bike distance at zone 2, back-squat 5RM, sit-and-reach depth, paleo-squat hold. Re-test at week 6 and week 12.",
+      "Hold a deep squat (paleo squat) for 90 sec - 2 min daily. Builds hip, ankle and knee mobility all at once.",
+      "Do the sit-and-reach every morning: sit, legs straight, see where you can reach and hold for 10 sec. Tracks hamstring and low-back length over the block.",
+      "Walk 8-10k steps daily - the biggest longevity lever outside the gym.",
+      "Build grip strength (dead hangs from a bar, farmer carries); independently predicts mortality.",
+      "Keep it sustainable for decades, not months."
+    ],
+    dont: [
+      "Chase a single metric (weight, bench PR) to the exclusion of VO2max, mobility and grip.",
+      "Skip the cardio because lifting feels better.",
+      "Do Tabata more than once a week - recovery cost is high.",
+      "Try to do intermediate programming as a beginner.",
+      "Overcomplicate it; consistency beats optimisation.",
+      "Train through sharp pain; soreness is fine, pinching or stabbing is not."
+    ],
+  },
+  endurance: {
+    do: ["Keep ~80% of weekly running in zone 2 (conversation pace).", "Build mileage by no more than 10% per week.", "Run the easy days easy and the hard days hard.", "Strength train 1-2x/week for tendon and bone health.", "Fuel long runs with 30-60g carbs/hour."],
+    dont: ["Run every session at threshold (the grey-zone trap).", "Add distance and intensity in the same week.", "Skip the easy days thinking they don't count.", "Ignore nagging shin, knee or achilles pain; stop and reassess.", "Train through heavy fatigue hoping you'll 'push through'."],
+  },
+  mobility: {
+    do: ["Do a short mobility circuit daily, not a long one once a week.", "Load positions through range (Jefferson curl, ATG).", "Hold deep positions (squat, hang) for cumulative time daily.", "Keep breathing nasally through holds.", "Progress by load and range, not time alone."],
+    dont: ["Force a cold stretch to end range.", "Rely on passive stretching if you don't load it.", "Foam roll instead of actually training.", "Skip strength work thinking mobility alone protects you.", "Compare your ranges to someone else; genetics vary enormously."],
+  },
+  recomp: {
+    do: ["Eat at maintenance calories, hit 2.0-2.2 g/kg protein.", "Train 4 strong sessions a week, progressive overload.", "Measure weekly: weight, waist, 1 progress photo.", "Accept a slower pace than either cut or bulk.", "Prioritise sleep; recomp is sensitive to recovery."],
+    dont: ["Swing between big surplus and big deficit; keeps you spinning.", "Expect scale-weight change; the point is composition change.", "Measure every other day; weekly is enough.", "Skip training sessions; recomp needs consistency more than most goals."],
+  },
+  kids: {
+    do: ["Aim for 60 minutes of moderate-to-vigorous activity every day (NHS guidance).", "Mix sports, play and a short strength circuit; variety beats specialising at this age.", "Make every session feel like a game, not homework.", "Prioritise sleep: 9-11 hours for 6-13s, 8-10 for 14-17s.", "Celebrate the fitness test numbers going up on the tracker."],
+    dont: ["Push a child to 'train through' tiredness, boredom or pain.", "Add adult supplements. Food covers everything at this age.", "Max out heavy weights; growth plates are still open until late teens.", "Compare to another child's numbers. Compare to their own baseline.", "Replace free play with structured training. Play IS the training."],
+  },
+  busy: {
+    do: [
+      "One set per movement, taken HARD - to form failure or within 1-2 reps of it. That's the Mentzer rule, and it works.",
+      "Stack 10 x 60-sec bursts across the day. Pair each one with a daily trigger: kettle = squats, bathroom = press-ups, every work call = band pull-apart.",
+      "Keep a resistance band at your desk and one by the sofa. Visible = used.",
+      "Log every micro-session with a tick on the tracker. The score you're chasing is 50-70 sessions/week.",
+      "Hit 1.6-1.8 g/kg bodyweight protein daily - the micro-sessions still need repair fuel.",
+      "Sleep 7-9 hrs. Recovery between micro-sets is the only recovery you get."
+    ],
+    dont: [
+      "Try to do a 'proper warm-up' before each set - it defeats the whole point. Each set IS the warm-up when the effort is honest.",
+      "Compare this to a 90-min gym session. Different tool, different outcome. The point is consistency, not volume.",
+      "Add too many extra sets per burst - Mentzer's data is clear that 1 brutal set outperforms 3 half-committed ones.",
+      "Skip the weekly Tabata - it's the one scheduled block and it's where VO2 and conditioning actually move.",
+      "Train through sharp pain. Micro-sets at full effort need honest movement quality."
+    ],
+  },
+};
+
+/* ===========================================================
+   RENDER
+   =========================================================== */
+function readInputs() {
+  const goals = goalOrder.slice(); // primary first, up to 3
+  const goal = goals[0];
+  // Auto-promote: if both fatloss AND muscle picked, treat as recomp for diet math (keep both in display)
+  let dietGoal = goal;
+  if (goals.includes('fatloss') && goals.includes('muscle')) dietGoal = 'recomp';
+  const exp = document.querySelector('#expChips input:checked').value;
+  const days = document.querySelector('#daysChips input:checked').value;
+  const eq = document.querySelector('#equipChips input:checked').value;
+  const diet = document.querySelector('#dietChips input:checked').value;
+  const age = parseInt(document.getElementById('age').value) || 30;
+  const sex = document.getElementById('sex').value;
+  const weight = parseFloat(document.getElementById('weight').value) || 80;
+  const height = parseFloat(document.getElementById('height').value) || 178;
+  const skip = [...document.querySelectorAll('#skipChips input:checked')].map(i => i.value);
+  return {goal, goals, dietGoal, exp, days, eq, diet, age, sex, weight, height, skip};
+}
+
+let CURRENT = null;
+
+function render(inputs) {
+  CURRENT = inputs;
+  const g = inputs.goal;
+  const goals = inputs.goals || [g];
+  const hero = HERO[g];
+  // Outcomes: merge from every selected goal, dedupe by metric (first wins -> primary's version)
+  const seenMetrics = new Set();
+  const outs = goals.flatMap(gg => outcomes(gg, inputs))
+    .filter(o => { if (seenMetrics.has(o.metric)) return false; seenMetrics.add(o.metric); return true; })
+    .slice(0, 6);
+  const training = buildTraining(inputs);
+  // Diet: fatloss+muscle auto-promoted to recomp (set in readInputs)
+  const dietInputs = {...inputs, goal: inputs.dietGoal || g};
+  const d = dietCalcs(dietInputs);
+  const meals = dietMeals(dietInputs);
+  // Supps: merge all selected goals' stacks, dedupe by name (primary's note wins)
+  let supps = null;
+  if (!inputs.skip.includes('supps')) {
+    const seenSupp = new Set();
+    supps = goals.flatMap(gg => SUPPS[gg] || [])
+      .filter(s => { if (seenSupp.has(s.name)) return false; seenSupp.add(s.name); return true; });
+    if (!supps.length) supps = null;
+  }
+  const guide = GUIDE[g];
+  const goalLabel = goals.map(gg => GOAL_LABELS[gg] || gg).join(' + ');
+  const primaryLabel = GOAL_LABELS[g] || g;
+
+  // If 'busy' was picked as a SECONDARY goal, also show the 10-min-a-day Mentzer fallback plan below the main plan
+  const showBusyFallback = goals.length > 1 && goals.includes('busy') && g !== 'busy';
+  const busyFallbackSessions = showBusyFallback ? buildTraining({...inputs, goal:'busy'}) : null;
+
+  const html = `
+  <div class="result-in">
+    <div class="action-bar">
+      <button class="act-btn featured" id="pdfBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download plan as PDF
+      </button>
+      <button class="act-btn" id="trackerBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        A3 progress tracker
+      </button>
+    </div>
+
+    <div class="hero-rec">
+      <div class="hero-eyebrow">Your 12-week plan</div>
+      <h2 class="hero-h1">${hero.h1[0]}<span class="ac">${hero.h1[1]}</span>${hero.h1[2]}</h2>
+      <p class="hero-para">${hero.p}${goals.length > 1 ? ` <strong style="color:#fff">Blended with: ${goals.slice(1).map(gg=>GOAL_LABELS[gg]).join(' + ')}</strong>${inputs.dietGoal === 'recomp' && g !== 'recomp' ? ' - diet maths flipped to recomp (maintenance kcal, 2.2 g/kg protein).' : ''}` : ''}</p>
+      <div class="hero-tags">
+        ${goals.map((gg,i) => `<span class="htag ${i===0?'hot':''}">${i===0?'Primary: ':''}${GOAL_LABELS[gg]}</span>`).join('')}
+        <span class="htag">${inputs.days} days/wk</span>
+        <span class="htag">${ {beg:'Beginner',int:'Intermediate',adv:'Advanced'}[inputs.exp] }</span>
+        <span class="htag">${ {gym:'Full gym',home:'Home gym',bw:'Bodyweight'}[inputs.eq] }</span>
+        <span class="htag">${inputs.age}y ${inputs.sex === 'm' ? 'M' : 'F'}</span>
+      </div>
+    </div>
+
+    ${goals.length > 1 ? `
+      <div class="stack-title">How we're blending your goals</div>
+      <div class="guide blend-block">
+        <div class="blend-intro">The training plan follows your <strong>primary goal (${primaryLabel})</strong>. Here's what we layer on for each secondary focus:</div>
+        ${goals.slice(1).map(gg => {
+          const notes = SECONDARY_NOTES[gg];
+          if (!notes) return '';
+          return `<div class="blend-row">
+            <div class="blend-head">${notes.heading}</div>
+            <ul class="blend-list">${notes.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          </div>`;
+        }).join('')}
+      </div>
+    ` : ''}
+
+    <div class="tracker-promo">
+      <div class="tracker-promo-pulse">
+        <div class="tracker-promo-eyebrow">★ Highly recommended ★ Start here</div>
+        <div class="tracker-promo-head">Your goals + baselines live in the A3 tracker</div>
+        <div class="tracker-promo-sub">Every outcome goal above is <strong>already filled in on the tracker</strong>, waiting for your week-1 baseline next to it. Print it A3, pin it somewhere you walk past daily, log your starting numbers today, and tick a square each week. <strong>Visible, written goals + accountability</strong> is the single strongest behaviour-change lever in the goal-setting literature (see Matthews, Dominican University, 2015). Future-you will thank present-you for the 30 seconds this takes.</div>
+        <button class="tracker-promo-btn" id="trackerBtnPulse" title="Opens the printable A3 chart with every outcome goal pre-filled, plus a week-by-week tracking grid for weight, reps, times and body measurements">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          View &amp; download the A3 tracker
+        </button>
+        <div class="tracker-promo-caption">Pre-filled with your goals + 12-week targets. Export as PDF (A3 landscape) or Excel from the preview.</div>
+      </div>
+    </div>
+
+    <div class="stack-title">Outcome goals (by week 12)</div>
+    <div class="outcomes">
+      ${outs.map(o => `
+        <div class="outcome">
+          <div class="oc-metric">${o.metric}</div>
+          <div class="oc-target">${o.target}</div>
+          <div class="oc-note">${o.note}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="stack-title">Main training plan: ${primaryLabel.toLowerCase()} (${inputs.days} days/week)</div>
+    ${training.map((s,i) => `
+      <article class="session">
+        <header class="session-head">
+          <div class="session-num">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <h3 class="session-theme">${s.theme}</h3>
+            <div class="session-focus">${s.focus}</div>
+          </div>
+          <div class="session-dur">${s.dur}</div>
+        </header>
+        <div class="session-body">
+          ${s.blocks.map(b => `
+            <div class="ex-row">
+              <div>
+                <div class="ex-name">${b.name}</div>
+                ${b.note ? `<div class="ex-note">${b.note}</div>` : ''}
+              </div>
+              <div class="ex-sets">${typeof b.sets === 'number' ? b.sets + ' sets' : b.sets}</div>
+              <div class="ex-reps">${b.reps}</div>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('')}
+
+    ${showBusyFallback ? `
+      <div class="busy-fallback-wrap">
+        <div class="busy-fallback-banner">
+          <div class="busy-fallback-eyebrow">★ Backup plan ★ No-gym day</div>
+          <h3 class="busy-fallback-title">Busy-day fallback: 10 minutes from anywhere</h3>
+          <p class="busy-fallback-sub">You picked <strong>Busy (10 min/day)</strong> as a secondary goal. When the main session above just isn't happening - kids ill, late meeting, travel, hangover, anything - fall back to this. Mike Mentzer's Heavy Duty rule: one brief, brutal set per movement, close to failure. Stack 10 x 60-sec bursts across the day. Beats a skipped session every single time.</p>
+        </div>
+        ${busyFallbackSessions.map((s,i) => `
+          <article class="session busy-fallback-session">
+            <header class="session-head">
+              <div class="session-num">F${String(i+1).padStart(2,'0')}</div>
+              <div>
+                <h3 class="session-theme">${s.theme}</h3>
+                <div class="session-focus">${s.focus}</div>
+              </div>
+              <div class="session-dur">${s.dur}</div>
+            </header>
+            <div class="session-body">
+              ${s.blocks.map(b => `
+                <div class="ex-row">
+                  <div>
+                    <div class="ex-name">${b.name}</div>
+                    ${b.note ? `<div class="ex-note">${b.note}</div>` : ''}
+                  </div>
+                  <div class="ex-sets">${typeof b.sets === 'number' ? b.sets + ' sets' : b.sets}</div>
+                  <div class="ex-reps">${b.reps}</div>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    <div class="stack-title">${(inputs.dietGoal || inputs.goal) === 'kids' ? 'Daily food guide' : '2-day sample diet plan'}</div>
+    ${d ? `<div class="diet-targets">
+      <strong>${d.target} kcal/day</strong> &middot; <strong>${d.protein}g protein</strong> daily
+      <span style="color:var(--muted);font-size:12px;display:block;margin-top:4px">BMR ${d.bmr} kcal &middot; TDEE ${d.tdee} kcal &middot; ${(inputs.dietGoal || inputs.goal) === 'fatloss' ? '20% deficit' : (inputs.dietGoal || inputs.goal) === 'muscle' ? '10% surplus' : 'maintenance'}</span>
+    </div>` : `<div class="diet-targets">
+      <strong>Food first. No calorie counting for kids.</strong>
+      <span style="color:var(--muted);font-size:12.5px;display:block;margin-top:4px">Aim for protein + wholegrain carbs + vegetables at each meal. Water as the main drink. Treats and junk food in moderation, not daily. Three meals and 1-2 snacks is normal at this age.</span>
+    </div>`}
+    <div class="diet-days">
+      ${[meals.dayA, meals.dayB].map(day => `
+        <div class="diet-day">
+          <div class="diet-title">${day.title}</div>
+          <div class="diet-sub">${day.sub}</div>
+          ${day.meals.map(m => `
+            <div class="meal">
+              <div class="meal-label">${m.label}</div>
+              <div class="meal-text">${m.text}</div>
+              <div class="meal-macros">${m.macros}</div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+
+    ${supps ? `
+    <div class="stack-title">Supplement stack</div>
+    <div class="supp-grid">
+      ${supps.map(s => `
+        <div class="supp">
+          <div class="supp-name">${s.name}</div>
+          <div class="supp-dose">${s.dose}</div>
+          <div class="supp-note">${s.note}</div>
+        </div>
+      `).join('')}
+    </div>` : `
+    <div class="stack-title">Supplements</div>
+    <div class="diet-targets">You chose no supplements. The training and diet above will carry you; add a protein powder only if you cannot hit the target from food.</div>
+    `}
+
+    <div class="stack-title">General guidelines</div>
+    <div class="guide">
+      <div class="guide-cols">
+        <div class="guide-block">
+          <h4 class="do">Do</h4>
+          <ul>${guide.do.map(t => `<li>${t}</li>`).join('')}</ul>
+        </div>
+        <div class="guide-block">
+          <h4 class="dont">Don't</h4>
+          <ul>${guide.dont.map(t => `<li>${t}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar-bottom">
+      <div class="cta-label">Save your 12-week plan</div>
+      <div class="cta-sub">Download the full plan as a PDF, or grab the A3 progress tracker to print and pin up.</div>
+      <button class="act-btn-blue" id="pdfBtnBottom">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download plan as PDF
+      </button>
+      <button class="act-btn-blue secondary" id="trackerBtnBottom">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        A3 progress tracker
+      </button>
+    </div>
+
+    <div class="disc">Educational planning aid. Based on standard sport-science programming and dietary research. Not a replacement for personalised coaching. Get medical clearance before starting any new training programme.</div>
+  </div>`;
+
+  document.getElementById('output').innerHTML = html;
+  document.getElementById('pdfBtn').addEventListener('click', () => exportPdf(inputs, goalLabel));
+  document.getElementById('trackerBtn').addEventListener('click', () => openTracker(inputs, goalLabel, outs, d));
+  document.getElementById('pdfBtnBottom').addEventListener('click', () => exportPdf(inputs, goalLabel));
+  document.getElementById('trackerBtnBottom').addEventListener('click', () => openTracker(inputs, goalLabel, outs, d));
+  const tpb = document.getElementById('trackerBtnPulse');
+  if (tpb) tpb.addEventListener('click', () => openTracker(inputs, goalLabel, outs, d));
+  document.getElementById('output').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ===========================================================
+   PDF EXPORT — direct html2canvas + jsPDF with manual A4 pagination.
+   Bypasses html2pdf's wrapper (which produced blank PDFs in Claude's
+   artifact iframe despite the DOM being correct). Pattern proven on the
+   Drew gym generator earlier in this chat.
+   =========================================================== */
+async function exportPdf(inputs, goalLabel) {
+  const jsPDFCtor = window.jsPDF || (window.jspdf && window.jspdf.jsPDF);
+  if (!window.html2canvas || !jsPDFCtor) { alert('PDF libraries still loading, try again in a moment.'); return; }
+  const btns = [document.getElementById('pdfBtn'), document.getElementById('pdfBtnBottom')].filter(Boolean);
+  const olds = btns.map(b => b.innerHTML);
+  btns.forEach(b => { b.disabled = true; b.innerHTML = 'Building PDF…'; });
+  let holder;
+  try {
+    const output = document.getElementById('output');
+    if (!output || !output.innerHTML.trim()) throw new Error('No plan to capture - build it first.');
+    const clone = output.cloneNode(true);
+    clone.removeAttribute('id'); // avoid duplicate id="output" in the DOM during capture
+    clone.querySelectorAll('.action-bar, .action-bar-bottom, .tracker-promo, #pdfBtn, #pdfBtnBottom, #trackerBtn, #trackerBtnBottom, #trackerBtnPulse').forEach(el => el.remove());
+    const PDF_W = 800;
+    holder = document.createElement('div');
+    holder.className = 'pdf-export';
+    holder.style.cssText = `position:absolute !important;left:-10000px !important;top:0 !important;width:${PDF_W}px !important;background:#ffffff !important;color:#0a0a0a !important;padding:20px !important;font-family:Inter,Arial,system-ui,sans-serif !important;opacity:1 !important;visibility:visible !important;pointer-events:none;display:block !important;`;
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+    // Wait for fonts + layout
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e){}
+    await new Promise(r => setTimeout(r, 250));
+    sanitizeColorsForCapture(holder);
+    await new Promise(r => setTimeout(r, 80));
+    const fullHeight = holder.scrollHeight;
+    if (!fullHeight || fullHeight < 100) {
+      throw new Error('PDF capture surface measured ' + fullHeight + 'px. Reload the page and try again.');
+    }
+
+    // 1. Capture the whole holder as one tall canvas
+    const canvas = await window.html2canvas(holder, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+      width: PDF_W,
+      height: fullHeight,
+      windowWidth: PDF_W,
+      windowHeight: fullHeight,
+      x: 0, y: 0, scrollX: 0, scrollY: 0,
+      onclone: (clonedDoc) => {
+        // Final belt-and-braces: force light theme on the cloned document before rasterising
+        const s = clonedDoc.createElement('style');
+        s.textContent = `:root{color-scheme:light !important;--bg:#fff !important;--surface:#fff !important;--sunk:#f5f5f5 !important;--ink:#0a0a0a !important;--ink-soft:#1a1a1a !important;--muted:#555 !important;--line:#ccc !important;--line-s:#999 !important;--red:#dc2626 !important;--red-ink:#991b1b !important;--red-soft:#fdecec !important;}html,body{background:#fff !important;color:#0a0a0a !important;color-scheme:light !important;}.pdf-export,.pdf-export *{color-scheme:light !important;}`;
+        clonedDoc.head.appendChild(s);
+      }
+    });
+    // Bail out loudly if capture produced nothing
+    if (!canvas || !canvas.width || !canvas.height) throw new Error('html2canvas returned an empty canvas');
+
+    // 2. Manual A4 pagination
+    const pdf = new jsPDFCtor({unit:'mm', format:'a4', orientation:'portrait'});
+    const pageW = 210, pageH = 297;
+    const margin = 10;
+    const imgW = pageW - margin*2;
+    const pxPerMm = canvas.width / imgW;              // canvas px per mm of printed width
+    const pagePxH = Math.floor((pageH - margin*2) * pxPerMm);  // how many source px fit on one printed page
+
+    let yPx = 0;
+    const ctx = canvas.getContext('2d');
+    while (yPx < canvas.height) {
+      const sliceH = Math.min(pagePxH, canvas.height - yPx);
+      // Seek upward from the slice bottom to a whitespace row so we don't cut through a card
+      let cut = sliceH;
+      if (yPx + sliceH < canvas.height && sliceH > 200) {
+        for (let probe = sliceH; probe > sliceH - 200; probe--) {
+          try {
+            const row = ctx.getImageData(0, yPx + probe - 1, canvas.width, 1).data;
+            let allWhite = true;
+            for (let i = 0; i < row.length; i += 4) {
+              if (row[i] < 240 || row[i+1] < 240 || row[i+2] < 240) { allWhite = false; break; }
+            }
+            if (allWhite) { cut = probe; break; }
+          } catch(e) { /* CORS or similar, stick with sliceH */ break; }
+        }
+      }
+      const page = document.createElement('canvas');
+      page.width = canvas.width;
+      page.height = cut;
+      const pctx = page.getContext('2d');
+      pctx.fillStyle = '#ffffff';
+      pctx.fillRect(0, 0, page.width, page.height);
+      pctx.drawImage(canvas, 0, yPx, canvas.width, cut, 0, 0, canvas.width, cut);
+      const img = page.toDataURL('image/jpeg', 0.92);
+      const imgH = (cut / canvas.width) * imgW;
+      if (yPx > 0) pdf.addPage();
+      pdf.addImage(img, 'JPEG', margin, margin, imgW, imgH, undefined, 'FAST');
+      yPx += cut;
+    }
+
+    // 3. Save
+    const pdfFilename = `training-plan-${inputs.goal}-${new Date().toISOString().slice(0,10)}.pdf`;
+    const pdfBlob = pdf.output('blob');
+    holder.remove(); holder = null;
+    await saveFile(pdfFilename, pdfBlob);
+  } catch(e) {
+    console.error('PDF export error', e);
+    alert('PDF export failed: ' + (e && e.message ? e.message : e));
+  } finally {
+    if (holder && holder.parentNode) holder.remove();
+    btns.forEach((b,i) => { b.disabled = false; b.innerHTML = olds[i]; });
+  }
+}
+
+/* ===========================================================
+   A3 TRACKER - printable 12-week progress chart
+   =========================================================== */
+/* Shared metric definitions used by both the HTML tracker and the Excel export.
+   t = type: "single" (one cell per week) or "double" (two cells: Kg, Reps) */
+function trackerMetrics(inputs) {
+  return {
+    muscle: [
+      {cat:"Body composition", items:[
+        {m:"Weight (kg)", t:"single", goal:`+${Math.round(inputs.weight*0.02)} to +${Math.round(inputs.weight*0.05)}`},
+        {m:"Chest (cm)", t:"single"},{m:"Arm (cm)", t:"single"},{m:"Waist (cm)", t:"single"},
+      ]},
+      {cat:"Strength (top set)", items:[
+        {m:"Squat", t:"double"},{m:"Bench press", t:"double"},{m:"Deadlift", t:"double"},
+        {m:"Overhead press", t:"double"},{m:"Pull-ups (weighted)", t:"double"},
+      ]},
+      {cat:"Recovery", items:[
+        {m:"Sleep hours (avg)", t:"single"},{m:"RPE (avg session)", t:"single"},
+      ]},
+    ],
+    fatloss: [
+      {cat:"Body composition", items:[
+        {m:"Weight (kg)", t:"single", goal:`-${Math.round(inputs.weight*0.06)} to -${Math.round(inputs.weight*0.1)}`},
+        {m:"Waist (cm)", t:"single"},{m:"Hip (cm)", t:"single"},{m:"Bodyfat % (if measured)", t:"single"},
+      ]},
+      {cat:"Strength retention", items:[
+        {m:"Squat", t:"double"},{m:"Bench press", t:"double"},{m:"Deadlift", t:"double"},
+      ]},
+      {cat:"Cardio & recovery", items:[
+        {m:"Resting HR (bpm)", t:"single"},{m:"Steps (daily avg)", t:"single"},{m:"Sleep hours (avg)", t:"single"},
+      ]},
+    ],
+    strength: [
+      {cat:"Main lifts (top set)", items:[
+        {m:"Squat", t:"double"},{m:"Bench press", t:"double"},{m:"Deadlift", t:"double"},
+        {m:"Overhead press", t:"double"},{m:"Pull-ups (weighted)", t:"double"},
+      ]},
+      {cat:"Body", items:[
+        {m:"Weight (kg)", t:"single"},{m:"Waist (cm)", t:"single"},
+      ]},
+      {cat:"Recovery", items:[
+        {m:"Sleep hours (avg)", t:"single"},{m:"Readiness (1-10)", t:"single"},
+      ]},
+    ],
+    athletic: [
+      {cat:"Power", items:[
+        {m:"Vertical jump (cm)", t:"single"},{m:"Broad jump (cm)", t:"single"},{m:"Med-ball rotational throw (m)", t:"single"},
+      ]},
+      {cat:"Speed & conditioning", items:[
+        {m:"40m sprint (sec)", t:"single"},{m:"5-10-5 agility (sec)", t:"single"},{m:"Resting HR (bpm)", t:"single"},
+      ]},
+      {cat:"Strength (top set)", items:[
+        {m:"Squat", t:"double"},{m:"Deadlift", t:"double"},{m:"Bench press", t:"double"},
+      ]},
+    ],
+    general: [
+      {cat:"Body", items:[
+        {m:"Weight (kg)", t:"single"},{m:"Waist (cm)", t:"single"},{m:"Resting HR (bpm)", t:"single"},
+      ]},
+      {cat:"Strength (top set)", items:[
+        {m:"Squat / goblet squat", t:"double"},{m:"Press", t:"double"},{m:"Row or pull", t:"double"},{m:"Grip strength (kg)", t:"single"},
+      ]},
+      {cat:"Cardio", items:[
+        {m:"Zone 2 minutes / week", t:"single"},{m:"VO2 max (est.)", t:"single"},{m:"Steps (daily avg)", t:"single"},
+      ]},
+    ],
+    endurance: [
+      {cat:"Benchmarks", items:[
+        {m:"5k time", t:"single"},{m:"10k time", t:"single"},{m:"Zone 2 pace (min/km)", t:"single"},
+      ]},
+      {cat:"Volume", items:[
+        {m:"Weekly mileage (km)", t:"single"},{m:"Long run distance (km)", t:"single"},{m:"Resting HR (bpm)", t:"single"},
+      ]},
+      {cat:"Strength maintenance (top set)", items:[
+        {m:"Squat", t:"double"},{m:"Deadlift", t:"double"},
+      ]},
+    ],
+    mobility: [
+      {cat:"Range of motion", items:[
+        {m:"Overhead squat depth", t:"single"},{m:"Jefferson curl (cm to floor)", t:"single"},
+        {m:"ATG split squat (depth cm)", t:"single"},{m:"Shoulder flexion (wall gap cm)", t:"single"},
+      ]},
+      {cat:"Loaded mobility (top set)", items:[
+        {m:"Jefferson curl", t:"double"},{m:"ATG split squat", t:"double"},
+      ]},
+      {cat:"Daily practice", items:[
+        {m:"Deep squat hold (sec)", t:"single"},{m:"Sessions (per week)", t:"single"},
+      ]},
+    ],
+    recomp: [
+      {cat:"Body composition", items:[
+        {m:"Weight (kg)", t:"single", goal:"±1 kg"},
+        {m:"Waist (cm)", t:"single"},{m:"Chest (cm)", t:"single"},{m:"Arm (cm)", t:"single"},{m:"Bodyfat %", t:"single"},
+      ]},
+      {cat:"Strength (top set)", items:[
+        {m:"Squat", t:"double"},{m:"Bench press", t:"double"},{m:"Deadlift", t:"double"},{m:"Press", t:"double"},
+      ]},
+      {cat:"Recovery", items:[
+        {m:"Sleep hours (avg)", t:"single"},{m:"Steps (daily avg)", t:"single"},
+      ]},
+    ],
+    kids: [
+      {cat:"Four fitness tests", items:[
+        {m:"Press-ups (max reps)", t:"single", goal:"+8-15 reps"},
+        {m:"Squats to seat (1 min)", t:"single", goal:"+15-25 reps"},
+        {m:"Burpees (1 min)", t:"single", goal:"+4-8 reps"},
+        {m:"Dead hang (max sec)", t:"single", goal:"+20-45 sec"},
+      ]},
+      {cat:"Growth & habits", items:[
+        {m:"Height (cm)", t:"single"},
+        {m:"Weight (kg)", t:"single"},
+        {m:"Active minutes / day (target 60)", t:"single"},
+        {m:"Sleep hours (avg)", t:"single"},
+      ]},
+    ],
+    busy: [
+      {cat:"Benchmark tests (bodyweight, test week 1 + 6 + 12)", items:[
+        {m:"Press-ups (max unbroken)", t:"single", goal:"+8-15 reps"},
+        {m:"Bodyweight squats (1 min max)", t:"single", goal:"+10-25 reps"},
+        {m:"Plank hold (max sec)", t:"single", goal:"+20-45 sec"},
+        {m:"Dead hang (max sec)", t:"single", goal:"+15-30 sec"},
+        {m:"Lunges (1 min alternating)", t:"single", goal:"+8-14 reps"},
+      ]},
+      {cat:"Weekly Tabata score (bodyweight squats or burpees)", items:[
+        {m:"Total reps across 8 rounds", t:"single", goal:"+15-40 reps"},
+      ]},
+      {cat:"Habit tracker (tick each day you did it)", items:[
+        {m:"Daily 10 x 1-min micro-sessions logged", t:"single", goal:"50+ of 70/wk"},
+        {m:"Weekly Tabata done", t:"single", goal:"1/wk"},
+        {m:"Sunday mobility walk done", t:"single", goal:"1/wk"},
+      ]},
+      {cat:"Body composition", items:[
+        {m:"Weight (kg)", t:"single"},
+        {m:"Waist (cm)", t:"single"},
+        {m:"Sleep hours (avg)", t:"single"},
+      ]},
+    ],
+  };
+}
+
+function buildTrackerHtml(inputs, goalLabel, outs, d) {
+  const metrics = trackerMetrics(inputs);
+  const rows = metrics[inputs.goal];
+  const weeks = Array.from({length:12}, (_,i) => i+1);
+  const totalCols = 3 + weeks.length * 2; // metric + baseline + goal + 12*2
+
+  const headerLine = inputs.goal === 'kids'
+    ? `${inputs.age}y &middot; ${inputs.weight} kg &middot; ${inputs.height} cm`
+    : `${inputs.age}y ${inputs.sex==='m'?'M':'F'} &middot; ${inputs.weight} kg &middot; ${inputs.height} cm`;
+  const dietLine = d ? `Daily target: ${d.target} kcal · ${d.protein}g protein` : `Food first - no calorie targets for kids`;
+
+  let html = `
+    <div class="tracker-head">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:#dc2626;font-weight:700;margin-bottom:4px;text-transform:uppercase">BlackBeltWhiteHat.com · 12-Week Progress Tracker</div>
+        <div class="th-title">${goalLabel.toUpperCase()}<br><span class="ac">12-WEEK PLAN</span></div>
+      </div>
+      <div class="th-meta">
+        Name: ______________________<br>
+        Start date: __________________<br>
+        ${headerLine}<br>
+        ${dietLine}
+      </div>
+    </div>
+    <table class="tracker">
+      <thead>
+        <tr>
+          <th rowspan="2" style="min-width:220px">Metric</th>
+          <th rowspan="2" class="w-col">Baseline</th>
+          <th rowspan="2" class="w-col">Goal (wk 12)</th>
+          ${weeks.map(w => `<th colspan="2" class="w-col">Wk ${w}</th>`).join('')}
+        </tr>
+        <tr>
+          ${weeks.map(() => `<th class="w-sub">Kg</th><th class="w-sub">Reps</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  rows.forEach(cat => {
+    html += `<tr class="cat-row"><td colspan="${totalCols}">${cat.cat}</td></tr>`;
+    cat.items.forEach(it => {
+      if (it.t === 'double') {
+        html += `<tr>
+          <td class="metric">${it.m}</td>
+          <td class="baseline" colspan="1"></td>
+          <td class="goal">${it.goal || ''}</td>
+          ${weeks.map(()=>'<td class="wk-kg"></td><td class="wk-reps"></td>').join('')}
+        </tr>`;
+      } else {
+        html += `<tr>
+          <td class="metric">${it.m}</td>
+          <td class="baseline"></td>
+          <td class="goal">${it.goal || ''}</td>
+          ${weeks.map(()=>'<td colspan="2" class="wk-single"></td>').join('')}
+        </tr>`;
+      }
+    });
+  });
+  html += `</tbody></table>
+    <p style="font-size:10px;color:#666;margin-top:12px;font-style:italic">For strength rows, record your top set as <strong>Kg x Reps</strong> each week. Single rows (body comp, cardio, fitness tests) just need one number per week. Print on A3 landscape; A4 landscape works but is cramped.</p>
+  `;
+  return html;
+}
+
+function openTracker(inputs, goalLabel, outs, d) {
+  document.getElementById('trackerSheet').innerHTML = buildTrackerHtml(inputs, goalLabel, outs, d);
+  document.getElementById('trackerModal').classList.add('open');
+}
+function closeTrackerModal() { document.getElementById('trackerModal').classList.remove('open'); }
+document.getElementById('closeTracker').addEventListener('click', closeTrackerModal);
+document.getElementById('closeTracker2').addEventListener('click', closeTrackerModal);
+
+/* Tracker Excel export - builds a workbook with Kg/Reps columns per week */
+document.getElementById('xlsxTracker').addEventListener('click', async () => {
+  if (!window.XLSX) { alert('Excel library still loading, try again in a moment.'); return; }
+  const inputs = CURRENT;
+  const goalLabel = document.querySelector(`.goal-chip[data-value="${inputs.goal}"]`).textContent;
+  const metrics = trackerMetrics(inputs);
+  const rows = metrics[inputs.goal];
+  const d = dietCalcs(inputs);
+
+  const weeks = Array.from({length:12}, (_,i) => i+1);
+  const aoa = [];
+
+  /* Title block (6 rows before the table) */
+  aoa.push([`${goalLabel.toUpperCase()} - 12-week progress tracker`]);
+  aoa.push([`BlackBeltWhiteHat.com`]);
+  aoa.push([`Name:`, ``, `Start date:`]);
+  const hdr = inputs.goal === 'kids'
+    ? `${inputs.age}y - ${inputs.weight} kg - ${inputs.height} cm`
+    : `${inputs.age}y ${inputs.sex==='m'?'M':'F'} - ${inputs.weight} kg - ${inputs.height} cm`;
+  aoa.push([hdr]);
+  aoa.push([d ? `Daily target: ${d.target} kcal - ${d.protein}g protein` : 'Food first - no calorie targets for kids']);
+  aoa.push([]);
+
+  /* Top header: Metric | Baseline | Goal | Wk 1 (spans 2) | Wk 2 (spans 2) | ... */
+  const topRow = ['Metric', 'Baseline', 'Goal (wk 12)'];
+  weeks.forEach(w => { topRow.push(`Wk ${w}`); topRow.push(''); });
+  aoa.push(topRow);
+
+  /* Sub header: "" | "" | "" | Kg | Reps | Kg | Reps | ... */
+  const subRow = ['', '', ''];
+  weeks.forEach(() => { subRow.push('Kg'); subRow.push('Reps'); });
+  aoa.push(subRow);
+
+  /* Rows per metric. Categories are bold "section" rows. */
+  rows.forEach(cat => {
+    aoa.push([cat.cat.toUpperCase()]);
+    cat.items.forEach(it => {
+      const row = [it.m, '', it.goal || ''];
+      weeks.forEach(() => { row.push(''); row.push(''); });
+      aoa.push(row);
+    });
+  });
+
+  aoa.push([]);
+  aoa.push(['Tip: for strength rows, record top set as Kg x Reps. For body comp or cardio, use the Kg column and ignore Reps.']);
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+  /* Column widths */
+  ws['!cols'] = [
+    {wch:34}, {wch:11}, {wch:16},
+    ...weeks.flatMap(() => [{wch:6}, {wch:6}]),
+  ];
+
+  /* Merge the title line and "Wk N" headers across their Kg/Reps pair */
+  const merges = [];
+  // Title row
+  merges.push({s:{r:0, c:0}, e:{r:0, c:5}});
+  // Wk N spans 2 cells in topRow (row index 6)
+  weeks.forEach((w, i) => {
+    const colStart = 3 + i*2;
+    merges.push({s:{r:6, c:colStart}, e:{r:6, c:colStart+1}});
+  });
+  // Category rows span everything
+  let rowIdx = 8;
+  rows.forEach(cat => {
+    merges.push({s:{r:rowIdx, c:0}, e:{r:rowIdx, c:2 + weeks.length*2}});
+    rowIdx += 1 + cat.items.length;
+  });
+  ws['!merges'] = merges;
+
+  /* Freeze the metric column + top headers so scrolling the 24 week columns stays readable */
+  ws['!freeze'] = {xSplit:3, ySplit:8};
+  ws['!views'] = [{state:'frozen', xSplit:3, ySplit:8}];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Progress tracker');
+  const xlsxFilename = `progress-tracker-${inputs.goal}-${new Date().toISOString().slice(0,10)}.xlsx`;
+  const xlsxArray = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+  const xlsxBlob = new Blob([xlsxArray], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  await saveFile(xlsxFilename, xlsxBlob);
+});
+
+/* Tracker PDF export (A3 landscape) - direct html2canvas + jsPDF */
+document.getElementById('printTracker').addEventListener('click', async () => {
+  const jsPDFCtor = window.jsPDF || (window.jspdf && window.jspdf.jsPDF);
+  if (!window.html2canvas || !jsPDFCtor) { alert('PDF libraries still loading'); return; }
+  const btn = document.getElementById('printTracker'); const old=btn.innerHTML; btn.disabled=true; btn.innerHTML='Building PDF…';
+  let holder;
+  try {
+    const sheet = document.getElementById('trackerSheet');
+    holder = document.createElement('div');
+    holder.className = 'pdf-export';
+    holder.style.cssText = 'position:absolute !important;left:-10000px !important;top:0 !important;width:1600px !important;background:#ffffff !important;color:#0a0a0a !important;padding:8px !important;opacity:1 !important;visibility:visible !important;pointer-events:none;display:block !important;';
+    holder.appendChild(sheet.cloneNode(true));
+    document.body.appendChild(holder);
+    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e){}
+    await new Promise(r => setTimeout(r, 200));
+    sanitizeColorsForCapture(holder);
+    await new Promise(r => setTimeout(r, 40));
+    const canvas = await window.html2canvas(holder, {
+      scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false,
+      width: 1600, height: holder.scrollHeight,
+      windowWidth: 1600, windowHeight: holder.scrollHeight,
+      x:0, y:0, scrollX:0, scrollY:0,
+      onclone: (cd) => {
+        const s = cd.createElement('style');
+        s.textContent = `:root{color-scheme:light !important;--bg:#fff !important;--surface:#fff !important;--sunk:#f5f5f5 !important;--ink:#0a0a0a !important;--ink-soft:#1a1a1a !important;--muted:#555 !important;--line:#ccc !important;--line-s:#999 !important;--red:#dc2626 !important;--red-ink:#991b1b !important;--red-soft:#fdecec !important;}html,body{background:#fff !important;color:#0a0a0a !important;color-scheme:light !important;}`;
+        cd.head.appendChild(s);
+      }
+    });
+    if (!canvas || !canvas.width || !canvas.height) throw new Error('empty canvas');
+    const pdf = new jsPDFCtor({unit:'mm', format:'a3', orientation:'landscape'});
+    const pageW = 420, pageH = 297, margin = 8;
+    const imgW = pageW - margin*2;
+    const imgH = (canvas.height / canvas.width) * imgW;
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, imgW, Math.min(imgH, pageH - margin*2), undefined, 'FAST');
+    const tFilename = `progress-tracker-${CURRENT.goal}-${new Date().toISOString().slice(0,10)}.pdf`;
+    holder.remove(); holder = null;
+    await saveFile(tFilename, pdf.output('blob'));
+  } catch(e) { console.error(e); alert('PDF failed: '+(e && e.message ? e.message : e)); }
+  finally { if (holder && holder.parentNode) holder.remove(); btn.disabled=false; btn.innerHTML=old; }
+});
+
+/* Wiring */
+function setupChipGroup(groupId, isMulti) {
+  const group = document.getElementById(groupId);
+  group.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      const input = chip.querySelector('input');
+      if (isMulti) { chip.classList.toggle('active'); input.checked = chip.classList.contains('active'); }
+      else { group.querySelectorAll('.chip').forEach(c => { c.classList.remove('active'); c.querySelector('input').checked = false; }); chip.classList.add('active'); input.checked = true; }
+    });
+  });
+}
+setupChipGroup('expChips', false);
+setupChipGroup('daysChips', false);
+setupChipGroup('equipChips', false);
+setupChipGroup('dietChips', false);
+setupChipGroup('skipChips', true);
+/* GOAL multi-select: 1-3 picks, first click = primary; secondaries show numbered badges in click order */
+const GOAL_LABELS = {muscle:'Build muscle', fatloss:'Lose fat', strength:'Get stronger', athletic:'Athletic perf.', general:'General fitness', endurance:'Endurance (5-10k)', mobility:'Mobility / prehab', recomp:'Recomp', kids:'Kids fitness (8-14)', busy:'Busy (10 min/day)'};
+let goalOrder = ['muscle'];
+function refreshGoalChips() {
+  document.querySelectorAll('#goalGrid .goal-chip').forEach(c => {
+    const v = c.dataset.value;
+    const idx = goalOrder.indexOf(v);
+    c.classList.toggle('active', idx >= 0);
+    c.classList.toggle('primary', idx === 0);
+    if (idx > 0) c.setAttribute('data-order', idx + 1); else c.removeAttribute('data-order');
+  });
+  const hint = document.getElementById('goalHint');
+  if (hint) {
+    if (goalOrder.length === 1) hint.textContent = `Primary: ${GOAL_LABELS[goalOrder[0]]}`;
+    else hint.textContent = `Primary: ${GOAL_LABELS[goalOrder[0]]}, also ${goalOrder.slice(1).map(g=>GOAL_LABELS[g]).join(' + ')}`;
+  }
+}
+document.querySelectorAll('#goalGrid .goal-chip').forEach(chip => chip.addEventListener('click', e => {
+  e.preventDefault();
+  const v = chip.dataset.value;
+  const idx = goalOrder.indexOf(v);
+  if (idx >= 0) {
+    // Already selected: remove, unless it's the only one left
+    if (goalOrder.length === 1) { refreshGoalChips(); return; }
+    goalOrder.splice(idx, 1);
+  } else {
+    // Not selected: add, cap at 3 (drop the LAST secondary to make room, keeping primary)
+    if (goalOrder.length >= 3) goalOrder.pop();
+    goalOrder.push(v);
+  }
+  refreshGoalChips();
+}));
+refreshGoalChips();
+document.getElementById('goBtn').addEventListener('click', () => render(readInputs()));
+</script>
+</body>
+</html>
